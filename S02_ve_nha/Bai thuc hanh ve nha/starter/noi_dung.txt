@@ -1,0 +1,41 @@
+Nội dung của trang. Chép chữ từ đây vào index.html, không đổi câu chữ.
+Các dòng trong ngoặc đơn là ghi chú cho bạn, không đưa vào trang.
+
+Tên trang trên tab: Giải chạy Một Vòng Sân Trường
+
+Giải chạy Một Vòng Sân Trường
+
+(ảnh images/ap-phich.png đặt ở đây)
+
+Giải chạy gây quỹ mua sách cho thư viện ký túc xá, do Liên chi đoàn khoa Công nghệ tổ chức. Hạn đăng ký: hết ngày 20 tháng 12.
+
+Thông tin chung
+(bảng thứ nhất trong đề)
+
+Cự ly và lệ phí
+(bảng thứ hai trong đề)
+
+Chuẩn bị
+
+Cần mang theo
+Giày chạy đã đi quen chân
+Bình nước cá nhân
+Thẻ sinh viên
+
+Các bước đăng ký
+Chọn cự ly trong bảng lệ phí.
+Điền phiếu đăng ký, ghi mã giải MV26.
+Nộp lệ phí cho lớp trưởng và nhận số báo danh.
+
+Lời nhắn của ban tổ chức
+Trưởng ban tổ chức viết trong thư mời:
+Chạy chậm cũng được, miễn là về tới đích cùng nhau.
+
+Đăng ký
+Mở phiếu đăng ký
+(địa chỉ đích: https://example.com/mot-vong-san-truong/dang-ky)
+Xem sơ đồ đường chạy
+(địa chỉ đích: https://example.com/mot-vong-san-truong/so-do)
+
+(đường kẻ ngang tách phần ghi chú cuối trang)
+Trời mưa to, giải lùi sang Chủ nhật tuần kế tiếp.
