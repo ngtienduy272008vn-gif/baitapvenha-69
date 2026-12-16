@@ -31,11 +31,6 @@ Dựng trang chứa đủ nội dung của `noi_dung.txt`, không đổi câu ch
 **Bảng thứ nhất (Thông tin chung).**
 
 | | |
-
-
-
-
-v
 |---|---|
 | Ngày chạy | Chủ nhật, ngày 27 tháng 12 |
 | Giờ xuất phát | 6 giờ 30 |
