@@ -8,8 +8,15 @@
   <body>
     <h1>Tra phòng học của lớp CNTT2</h1>
     <p>Gõ mã phòng in trên thời khóa biểu để xem lịch dùng phòng trong tuần.</p>
-    <!-- Bài C1: đặt phần tra phòng ở đây (xem đề). Giữ nguyên các dòng còn lại. -->
-    Mã phòng <input type="text"> <button>Tra</button>
+    <form action="/tra-phong" method="get">
+      <div>
+        <label for="maphong">
+          Mã phòng
+        </label>
+        <input type="text" name="phong" id="maphong">
+        <button type="submit">Tra</button>
+      </div>
     <p class="note">Mã phòng gồm tên nhà, gạch ngang và số phòng, ví dụ B2-105.</p>
+    </form>
   </body>
 </html>
