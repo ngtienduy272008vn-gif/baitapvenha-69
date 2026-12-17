@@ -1,39 +1,37 @@
-## C1. Thông báo tuyển thành viên của câu lạc bộ guitar
+## C1. Ô tra phòng học của lớp
 
 - Mức: Cơ bản (bắt buộc khi được giao)
 - Mức AI: AI-0
-- Kiến thức: bộ khung trang, ba thẻ cấu hình trong phần đầu trang (Lesson 02)
+- Kiến thức: biểu mẫu, địa chỉ nhận, phương thức gửi, nhãn, tên trường (Lesson 01)
 
-**Bối cảnh.** Câu lạc bộ Guitar Dây Sáu cần một trang thông báo tuyển thành viên. Bạn Thảo gõ ba dòng nội dung vào `index.html`, mở trên máy mình thấy ổn. Khi mở thử ở chế độ giả lập điện thoại qua một máy chủ thử không gửi kèm bảng mã, chữ có dấu thành ký tự lạ, cả trang bị thu nhỏ, tab không hiện tên câu lạc bộ. Người xem không đọc được hạn đăng ký thì câu lạc bộ tuyển thiếu người. (Live Server có gửi kèm bảng mã nên mở qua Live Server không thấy lỗi chữ; máy chủ thật thì chưa chắc.)
+**Bối cảnh.** Sáng nào nhóm chat lớp CNTT2 cũng có người hỏi "hôm nay phòng B2-105 học môn gì". Bạn Hòa làm trang "Tra phòng học": gõ mã phòng, bấm Tra là ra lịch dùng phòng. Lớp trưởng muốn tra xong thì chép được địa chỉ kết quả gửi vào nhóm, bạn khác bấm vào là thấy ngay.
 
-**Giao diện mẫu.** Trang bạn nộp, mở ở chế độ thiết bị 390 px, phải trông như ảnh dưới đây (kể cả tên trên tab). Dải đỏ và số bên phải chỉ để chú thích, không thuộc trang. Trang không dùng CSS.
+**Giao diện mẫu.** Trang hoàn thành phải trông như ảnh dưới đây (thanh trên cùng của ảnh là tên tab). Ảnh để đối chiếu; yêu cầu chấm vẫn theo đề.
 
-![Giao diện mẫu C1 ở 390 px, có đánh số vùng](mau/mau_390.png)
+Ở điện thoại (390 px):
 
-| Vùng | Trên trang |
-|---|---|
-| 1 | Tiêu đề lớn nhất của trang |
-| 2 | Đoạn giới thiệu, một đoạn riêng |
-| 3 | Dòng hạn đăng ký, một đoạn riêng |
+![Giao diện mẫu C1, 390 px](mau/mau_390.png)
 
-Cùng trang đó ở màn hình máy tính 1280 px:
+Ở máy tính (1280 px):
 
-![Giao diện mẫu C1 ở 1280 px](mau/mau_1280.png)
+![Giao diện mẫu C1, 1280 px](mau/mau_1280.png)
 
+**Yêu cầu.** Thêm phần tra phòng vào chỗ đánh dấu trong tệp:
 
-**Yêu cầu.** Bổ sung phần còn thiếu để tệp thành một trang HTML chuẩn của môn: trình duyệt biết loại tài liệu, ngôn ngữ, bảng mã, cách hiển thị trên màn hình nhỏ và tên trang. Giữ nguyên ba dòng nội dung.
+- Dữ liệu gửi tới địa chỉ nhận `/tra-phong`; địa chỉ kết quả chép và gửi lại được.
+- Một ô chữ có nhãn "Mã phòng": bấm vào chữ "Mã phòng" thì con trỏ vào ô. Máy chủ đọc mã phòng ở tên trường `phong`.
+- Một nút "Tra" để gửi. Giữ nguyên các dòng còn lại.
 
 Tệp phát: `C1.zip` (link sẽ gắn trên LMS).
 
-**Đầu vào.** `starter/index.html` (ba dòng nội dung, chưa có phần khung).
+**Đầu vào.** `starter/index.html`.
 
-**Đầu ra.** Tệp `index.html` đã hoàn chỉnh. Ví dụ kết quả khi mở ở chế độ thiết bị 390 px:
+**Đầu ra.** Tệp `index.html`. Ví dụ đọc trên thanh địa chỉ:
 
-| Quan sát | Trước khi sửa | Sau khi sửa |
-|---|---|---|
-| Tên trang | chưa có | Câu lạc bộ Guitar Dây Sáu |
-| Bề rộng dàn trang | 980 px | 390 px |
-| Tỷ lệ hiển thị | 0,398 | 1 |
-| Cỡ chữ dòng tiêu đề nhìn thấy | khoảng 12,7 px | 32 px |
+| Thao tác | Thanh địa chỉ sau khi bấm Tra |
+|---|---|
+| Mở tệp trực tiếp, gõ `B2-105`, bấm Tra | Địa chỉ kết thúc bằng `/tra-phong?phong=B2-105` |
+
+Mở tệp trực tiếp thì trang báo không tìm thấy tệp: đó là bình thường, vì không có máy chủ. Phần đứng trước `tra-phong` tùy hệ điều hành và nơi bạn lưu tệp (trên Windows thường là `file:///D:`); chỉ cần đoạn từ `tra-phong` trở đi đúng như bảng.
 
 **Tự kiểm.** Trong thư mục `C1`, chạy `python kiem_tra.py`.
