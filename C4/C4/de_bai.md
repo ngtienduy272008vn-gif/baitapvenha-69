@@ -1,45 +1,34 @@
-## C4. Bảng giá giặt sấy ở ký túc xá
+## C4. Trang buổi chụp ảnh của câu lạc bộ Ống Kính Chậm
 
 - Mức: Cơ bản (bắt buộc khi được giao)
 - Mức AI: AI-0
-- Kiến thức: bảng, hàng, ô tiêu đề, ô dữ liệu, đầu bảng và thân bảng (Lesson 04)
+- Kiến thức: thẻ ngữ nghĩa `header`, `nav`, `main`, `footer`; vùng trong cây trợ năng (Lesson 03)
 
-**Bối cảnh.** Phòng giặt sấy tự phục vụ ở tầng 1 ký túc xá dán mã QR dẫn tới trang bảng giá. Bạn trực phòng gõ bảng giá trong một đoạn văn, canh cột bằng khoảng trắng. Trên trang, các cột biến mất, giá dính sát khối lượng; có bạn đọc nhầm giá gói giặt chăn và mang thiếu tiền.
+**Bối cảnh.** Câu lạc bộ ảnh có một thành viên khiếm thị theo dõi lịch đi chụp bằng trình đọc màn hình. Theo W3C WAI, trình đọc màn hình dùng các vùng của trang để nhảy tới thanh điều hướng hay nội dung chính. Trang hiện tại bọc mọi phần bằng `div` có `class` như `site-header`, `site-nav`: trên màn hình trông ổn, nhưng cây trợ năng của Chrome không có vùng nào.
 
-**Giao diện mẫu.** Trang bạn nộp, mở ở chế độ thiết bị 390 px, phải trông như ảnh dưới đây (kể cả tên trên tab). Dải đỏ và số bên phải chỉ để chú thích, không thuộc trang. Trang không dùng CSS.
+**Giao diện mẫu.** Trang hoàn thành phải trông như ảnh dưới đây (thanh trên cùng của ảnh là tên tab). Ảnh để đối chiếu; yêu cầu chấm vẫn theo đề.
 
-![Giao diện mẫu C4 ở 390 px, có đánh số vùng](mau/mau_390.png)
+Ở điện thoại (390 px):
 
-| Vùng | Trên trang |
-|---|---|
-| 1 | Tiêu đề lớn nhất (có sẵn) |
-| 2 | Tiêu đề mục (có sẵn) |
-| 3 | Hàng tên cột: chữ đậm, căn giữa |
-| 4 | Ba hàng dữ liệu, mỗi hàng một gói |
+![Giao diện mẫu C4, 390 px](mau/mau_390.png)
 
-Cùng trang đó ở màn hình máy tính 1280 px:
+Ở máy tính (1280 px):
 
-![Giao diện mẫu C4 ở 1280 px](mau/mau_1280.png)
+![Giao diện mẫu C4, 1280 px](mau/mau_1280.png)
 
-Sơ đồ ô của bảng (viền chỉ để bạn nhìn rõ từng ô; bảng này không có ô gộp; bài nộp không có viền):
-
-![Sơ đồ ô của bảng bài C4](mau/so_do_o.png)
-
-
-**Yêu cầu.** Thay đoạn văn bằng một bảng dữ liệu đúng nghĩa: hàng đầu gọi tên ba cột, ba hàng sau là ba gói. Trình duyệt và trình đọc màn hình phải phân biệt được hàng tên cột với các hàng dữ liệu. Không tự thêm đường kẻ cho bảng.
+**Yêu cầu.** Thay các `div` mang tên vùng bằng thẻ ngữ nghĩa đúng vai trò. Giữ nguyên nội dung, liên kết và `id`; không thêm thẻ không cần.
 
 Tệp phát: `C4.zip` (link sẽ gắn trên LMS).
 
-**Đầu vào.** `starter/index.html` (bảng giá đang là một đoạn văn).
+**Đầu vào.** `starter/index.html`.
 
-**Đầu ra.** Tệp `index.html` có bảng 4 hàng, 3 cột:
+**Đầu ra.** Tệp `index.html`. Ví dụ đo trên Chrome:
 
-| Gói | Khối lượng | Giá |
+| Đo | Trước khi sửa | Sau khi sửa |
 |---|---|---|
-| Giặt | Dưới 5 kg | 15.000 đồng |
-| Giặt và sấy | Dưới 5 kg | 25.000 đồng |
-| Giặt chăn | Một chiếc | 30.000 đồng |
+| Ảnh chụp trang ở 390 px và 1280 px | Gốc để so | Giống hệt từng điểm ảnh |
+| Số vùng trong cây trợ năng | 0 | 4: banner, navigation, main, contentinfo |
 
-Trên trang thật, hàng tên cột đậm và căn giữa, bảng không có đường kẻ.
+Xem vùng: F12, thẻ Elements, chọn phần tử, mở ngăn Accessibility.
 
 **Tự kiểm.** Trong thư mục `C4`, chạy `python kiem_tra.py`.

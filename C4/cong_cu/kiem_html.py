@@ -1,4 +1,12 @@
-"""kiem_html.py - công cụ kiểm cấu trúc tệp HTML cho bài tập IT-104 (Session 01).
+"""kiem_html.py - công cụ kiểm cấu trúc tệp HTML cho bài tập IT-104 (bản của Session 03).
+
+Bản này giữ nguyên mọi hàm của bản Session 01 và thêm sáu hàm ở cuối lớp BaiKiem:
+nhom, co_tep, khong_co_tep, thuoc_muc, thu_tu_noi_dung, moi_bang (xem phần "bổ sung ở Session 02"). Hàm ket_luan thêm việc in tên nhóm khi bài có gọi nhom().
+
+Session 03 (biểu mẫu, thẻ ngữ nghĩa) thêm các hàm ở phần "bổ sung ở Session 03", không đổi hành vi hàm cũ:
+khong_dung_s03, khong_tu_dong, bieu_mau, o_trong_bieu_mau, moi_o_co_nhan, moi_o_co_name, quy_uoc_id_name, o_nhap,
+nhom_chon, danh_sach_chon, nut, mot_main, vung, thu_tu_vung, nav_co_lien_ket, lien_ket_trong_trang,
+khong_div_thay_vung, head_dung_cho, section_co_tieu_de, so_vung (và hàm phụ vung_tinh, ước lượng vùng như Chrome).
 
 Chỉ dùng thư viện chuẩn của Python (từ bản 3.10). Mỗi bài có một tệp kiem_tra.py ngắn
 gọi các hàm ở đây; sinh viên chạy:  python kiem_tra.py
@@ -30,6 +38,36 @@ THE_CHUA_HOC = {"form", "input", "button", "select", "textarea", "label", "field
                 "caption", "colgroup", "col", "video", "audio", "iframe"}
 THUOC_TINH_CHUA_HOC = {"scope"}
 THE_CHI_NHAC = {"div", "span"}
+
+# ----- Session 03: biểu mẫu và thẻ ngữ nghĩa -----
+THE_DA_HOC_S03 = {"form", "input", "button", "select", "option", "textarea", "label",
+                  "header", "nav", "main", "section", "article", "aside", "footer", "div",
+                  "fieldset", "legend"}  # fieldset + legend: được phép gom nhóm nút chọn (không bắt buộc)
+THE_CHUA_HOC_S03 = {"datalist", "optgroup", "output", "address", "search",
+                    "details", "summary", "dialog", "meter", "progress"}  # fieldset, figure... đã có trong THE_CHUA_HOC
+KIEU_O_DA_HOC = ("text", "password", "email", "number", "date", "tel", "radio", "checkbox")
+O_NHAP = ("input", "select", "textarea")
+THUOC_TINH_DA_HOC_S03 = {
+    "form": {"action", "method"},
+    "input": {"type", "id", "name", "value", "required", "pattern", "placeholder", "min", "max", "maxlength"},
+    "select": {"id", "name", "required"},
+    "option": {"value"},
+    "textarea": {"id", "name", "maxlength", "required", "placeholder"},
+    "label": {"for"},
+    "button": {"type"},
+    "header": set(), "nav": set(), "main": set(), "section": set(), "article": set(),
+    "aside": set(), "footer": set(), "div": set(), "fieldset": set(), "legend": set(),
+}
+THUOC_TINH_CHUNG_S03 = {"id", "class"}
+THUOC_TINH_CHUA_HOC_S03 = {"role", "tabindex", "hidden", "autofocus", "novalidate", "formnovalidate", "checked",
+                           "selected", "disabled", "readonly", "multiple", "minlength", "step", "autocomplete",
+                           "rows", "cols", "enctype", "formaction", "formmethod", "accesskey", "contenteditable",
+                           "list", "title"}
+# tên lớp hoặc id gợi ý một vùng có sẵn thẻ ngữ nghĩa
+TU_VUNG = [("header", "header"), ("top", "header"), ("banner", "header"), ("nav", "nav"), ("navbar", "nav"),
+           ("menu", "nav"), ("main", "main"), ("content", "main"), ("footer", "footer"), ("bottom", "footer"),
+           ("sidebar", "aside"), ("aside", "aside"), ("article", "article"), ("section", "section")]
+TO_TIEN_CAT_VUNG = ("article", "aside", "main", "nav", "section")
 
 
 def chuan(chu):
@@ -509,12 +547,10 @@ class BaiKiem:
             ung_vien = [n for n in ung_vien if n.to_tien(trong)]
         return self._ghi(bool(ung_vien), ten_muc, [_hoa_dau(self._vi_tri_chu(chu)) + "."])
 
-    def chu_rieng(self, chu, the, ten_muc, chap_nhan=()):
-        """Như noi_dung nhưng phần tử `the` chỉ bao đúng chữ đó (dùng cho strong, b, em: không bao cả câu).
-        `chap_nhan`: các cụm ngắn hơn cũng đúng ý đề (ví dụ chỉ bao phần ngày của cụm ghi hạn)."""
+    def chu_rieng(self, chu, the, ten_muc):
+        """Như noi_dung nhưng phần tử `the` chỉ bao đúng chữ đó (dùng cho strong, b, em: không bao cả câu)."""
         ten = (the,) if isinstance(the, str) else tuple(the)
-        cac_cum = {khop(c).strip(" .,:;") for c in (chu, *chap_nhan)}
-        dung = [n for n in self.trang.tim(*ten) if khop(n.chu()).strip(" .,:;") in cac_cum]
+        dung = [n for n in self.trang.tim(*ten) if khop(n.chu()).strip(" .,:;") == khop(chu).strip(" .,:;")]
         if dung:
             return self._ghi(True, ten_muc)
         rong = [n for n in self.trang.tim(*ten) if khop(chu) in khop(n.chu())]
@@ -555,9 +591,7 @@ class BaiKiem:
     def anh(self, src, ten_muc="Ảnh", goc=None, rong=None, rong_toi_da=None, alt_it_nhat=8):
         """Ảnh có đúng `src`, tệp ảnh tồn tại, có alt mô tả, có width và height đúng tỷ lệ ảnh gốc `goc`=(rộng, cao)."""
         ds = self.trang.tim("img")
-        # "./images/a.png" và "images/a.png" là cùng một đường dẫn tương đối.
-        bo_cham = lambda x: x.strip()[2:] if x.strip().startswith("./") else x.strip()
-        anh = [n for n in ds if bo_cham(n.tt.get("src", "")) == bo_cham(src)]
+        anh = [n for n in ds if n.tt.get("src", "").strip() == src]
         if not anh:
             co = ", ".join(f"\"{n.tt.get('src', '')}\" (dòng {n.dong})" for n in ds) or "chưa có thẻ img nào"
             self._ghi(False, f"{ten_muc}: đường dẫn tới tệp ảnh", [f"Chưa có ảnh với src=\"{src}\"; trong tệp: {co}."])
@@ -650,8 +684,7 @@ class BaiKiem:
         """So bảng thứ `vi_tri` với lưới ô mong đợi.
 
         Mỗi phần (dau, than, chan) là danh sách hàng; mỗi hàng là danh sách ô theo CỘT CỦA LƯỚI:
-        "#chữ" là ô tiêu đề (th), "chữ" là ô dữ liệu (td), "?chữ" nhận cả th lẫn td (ô gọi tên hàng: cả hai cách đều đúng),
-        "^" là chỗ đã bị ô ở hàng trên trải xuống (rowspan),
+        "#chữ" là ô tiêu đề (th), "chữ" là ô dữ liệu (td), "^" là chỗ đã bị ô ở hàng trên trải xuống (rowspan),
         "<" là chỗ đã bị ô bên trái trải sang (colspan).
         """
         b = self._lay_bang(vi_tri, ten_muc)
@@ -694,7 +727,7 @@ class BaiKiem:
                     cho = f"{Bang.TEN_PHAN[phan].capitalize()}, hàng {y + 1}, cột {x + 1}"
                     thuc = luoi[y].get(x)
                     if thuc is None:
-                        loi.append(f"{cho}: chưa có ô nào (cần \"{o_mong.lstrip('#?')}\").")
+                        loi.append(f"{cho}: chưa có ô nào (cần \"{o_mong.lstrip('#')}\").")
                         continue
                     o, loai = thuc
                     if o_mong == "^":
@@ -705,13 +738,12 @@ class BaiKiem:
                             loi.append(f"{cho}: chỗ này thuộc về ô bên trái trải sang (gộp cột), đang là ô riêng \"{o.chu()[:30]}\".")
                     else:
                         la_th = o_mong.startswith("#")
-                        ca_hai = o_mong.startswith("?")
-                        chu_mong = o_mong.lstrip("#?")
+                        chu_mong = o_mong.lstrip("#")
                         if loai != "goc":
                             loi.append(f"{cho}: cần ô \"{chu_mong}\", chỗ này đang bị ô \"{o.chu()[:30]}\" (dòng {o.dong}) gộp sang.")
                         elif khop(o.chu()) != khop(chu_mong):
                             loi.append(f"{cho}: cần \"{chu_mong}\", đang là \"{o.chu()[:40]}\".")
-                        elif not ca_hai and la_th != (o.ten == "th"):
+                        elif la_th != (o.ten == "th"):
                             loi.append(f"{cho} (\"{chu_mong}\"): " + ("ô này gọi tên cột hoặc hàng, cần là ô tiêu đề (th)." if la_th else "ô này là dữ liệu, cần là ô dữ liệu (td)."))
         self._ghi(not loi, f"{ten_muc}: nội dung và loại ô đúng vị trí", loi)
 
@@ -762,6 +794,511 @@ class BaiKiem:
         ds = self.trang.tim(the)
         return self._ghi(not ds, ten_muc, [f"Vẫn còn {ds[0].ten_goi()}: {goi_y}"] if ds else [])
 
+    # ---------- bổ sung ở Session 02 (không đổi hành vi các hàm phía trên) ----------
+    def nhom(self, ten):
+        """Mở một nhóm mục kiểm: ket_luan() in dòng `ten` trước các mục được ghi từ đây trở đi."""
+        if not hasattr(self, "_moc_nhom"):
+            self._moc_nhom = {}
+        self._moc_nhom[len(self.kq)] = ten
+
+    def co_tep(self, duong_dan, ten_muc, goi_y=""):
+        """Tệp hoặc thư mục `duong_dan` (tính từ thư mục chứa trang) phải có; kết thúc bằng "/" nghĩa là thư mục."""
+        dich = self.tep.parent / duong_dan
+        dat = dich.is_dir() if duong_dan.endswith("/") else dich.is_file()
+        loai = "thư mục" if duong_dan.endswith("/") else "tệp"
+        return self._ghi(dat, ten_muc, [f"Chưa thấy {loai} {duong_dan} tính từ thư mục chứa trang ({self.tep.parent.name}/). {goi_y}".strip()])
+
+    def khong_co_tep(self, duong_dan, ten_muc, goi_y=""):
+        """Tệp `duong_dan` (tính từ thư mục chứa trang) không còn nằm ở đó (ví dụ ảnh đã được chuyển vào images/)."""
+        dich = self.tep.parent / duong_dan
+        return self._ghi(not dich.exists(), ten_muc, [f"Vẫn còn {duong_dan} trong thư mục {self.tep.parent.name}/. {goi_y}".strip()])
+
+    def thuoc_muc(self, tieu_de, the, ten_muc, so=1):
+        """Trong mục mở đầu bằng tiêu đề có chữ `tieu_de` (tới trước tiêu đề kế tiếp cùng cấp hoặc cấp cao hơn)
+        có ít nhất `so` phần tử `the` (tên hoặc bộ tên)."""
+        ten = (the,) if isinstance(the, str) else tuple(the)
+        tat_ca = self.trang.tim()
+        dau = [i for i, n in enumerate(tat_ca) if n.ten in TIEU_DE and khop(n.chu()) == khop(tieu_de)]
+        if not dau:
+            return self._ghi(False, ten_muc, [f"Chưa có tiêu đề \"{tieu_de}\" ({self._vi_tri_chu(tieu_de)})."])
+        cap = int(tat_ca[dau[0]].ten[1])
+        dem = 0
+        for n in tat_ca[dau[0] + 1:]:
+            if n.ten in TIEU_DE and int(n.ten[1]) <= cap:
+                break
+            if n.ten in ten:
+                dem += 1
+        goi = ", ".join(f"<{t}>" for t in ten)
+        return self._ghi(dem >= so, ten_muc,
+                         [f"Trong mục \"{tieu_de}\" (tiêu đề ở dòng {tat_ca[dau[0]].dong}) đang có {dem} phần tử {goi}, cần ít nhất {so}: "
+                          f"nội dung của mục phải viết sau tiêu đề của mục và trước tiêu đề kế tiếp."])
+
+    def thu_tu_noi_dung(self, cac_chu, ten_muc):
+        """Các cụm chữ `cac_chu` xuất hiện trong phần thân trang theo đúng thứ tự đã cho."""
+        body = self.trang.tim("body")
+        toan_bo = khop(body[0].chu()) if body else ""
+        vi_tri, loi = [], []
+        for c in cac_chu:
+            i = toan_bo.find(khop(c))
+            if i < 0:
+                loi.append(f"Chưa thấy \"{c}\" trong phần thân trang.")
+            vi_tri.append(i)
+        if not loi:
+            for truoc, sau, a, b in zip(vi_tri, vi_tri[1:], cac_chu, cac_chu[1:]):
+                if sau < truoc:
+                    loi.append(f"\"{b}\" đang đứng trước \"{a}\"; theo đề nó đứng sau.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def moi_bang(self):
+        """Quy tắc chung cho mọi bảng trong trang: mọi hàng chiếm cùng số cột (tính cả ô gộp); ô trong đầu bảng là th."""
+        ds = [t for t in self.trang.tim("table") if not t.to_tien("table")]
+        if not ds:
+            return None
+        loi = []
+        for tb in ds:
+            b = Bang(tb)
+            so_cot = b.so_cot()
+            if not b.so_cot_tung_hang():
+                loi.append(f"Bảng ở dòng {tb.dong} chưa có hàng nào.")
+            for p, stt, so, dong in b.so_cot_tung_hang():
+                if so != so_cot:
+                    loi.append(f"Bảng ở dòng {tb.dong}: hàng {stt} của {Bang.TEN_PHAN[p]} (dòng {dong}) chiếm {so} cột, hàng rộng nhất chiếm {so_cot} cột.")
+            for tr in b.hang["dau"]:
+                for o in tr.phan_tu_con():
+                    if o.ten == "td":
+                        loi.append(f"Bảng ở dòng {tb.dong}: {o.ten_goi()} nằm trong đầu bảng; ô gọi tên cột cần là ô tiêu đề (th).")
+        return self._ghi(not loi, "Bảng nào cũng có số cột nhất quán, ô trong đầu bảng là th", loi)
+
+    # ---------- bổ sung ở Session 03: biểu mẫu (không đổi hành vi các hàm phía trên) ----------
+    def khong_dung_s03(self, cho_phep=()):
+        """Thứ bị cấm ở Session 03: gọi khong_dung() với các thẻ biểu mẫu, thẻ ngữ nghĩa, div đã được học,
+        rồi thêm một mục: không thẻ, kiểu ô, thuộc tính chưa học; không ARIA (role, aria-*)."""
+        self.khong_dung(cho_phep=THE_DA_HOC_S03 | set(cho_phep))
+        loi = []
+        for n in self.trang.tim():
+            if n.ten in THE_CHUA_HOC_S03 and n.ten not in cho_phep:
+                loi.append(f"{n.ten_goi()} chưa học ở buổi này.")
+            if n.ten == "input":
+                kieu = n.tt.get("type")
+                if kieu is None:
+                    loi.append(f"{n.ten_goi()} chưa ghi type; quy ước của môn là luôn ghi kiểu ô.")
+                elif kieu.strip().lower() not in KIEU_O_DA_HOC:
+                    loi.append(f"{n.ten_goi()}: kiểu ô type=\"{kieu}\" chưa học (đã học: {', '.join(KIEU_O_DA_HOC)}).")
+            if n.ten == "button" and n.tt.get("type", "").strip().lower() not in ("submit", "reset"):
+                loi.append(f"{n.ten_goi()} cần ghi rõ type=\"submit\" hoặc type=\"reset\".")
+            for k in n.tt:
+                if k == "role" or k.startswith("aria-"):
+                    loi.append(f"Thuộc tính {k} ở {n.ten_goi()}: buổi này không dùng ARIA; vai trò của vùng đến từ thẻ ngữ nghĩa.")
+                elif k in THUOC_TINH_CHUA_HOC_S03 and k not in cho_phep:
+                    loi.append(f"Thuộc tính {k} ở {n.ten_goi()} chưa học ở buổi này.")
+                elif (n.ten in THUOC_TINH_DA_HOC_S03 and k not in THUOC_TINH_DA_HOC_S03[n.ten]
+                      and k not in THUOC_TINH_CHUNG_S03 and k != "style" and not k.startswith("on")
+                      and k not in THUOC_TINH_LOI_THOI and k not in ("width", "height") and k not in cho_phep):
+                    loi.append(f"Thuộc tính {k} ở {n.ten_goi()} chưa học cho thẻ <{n.ten}>.")
+        self._ghi(not loi, "Chỉ dùng kiểu ô, thuộc tính đã học; không dùng ARIA", loi)
+        return self.khong_tu_dong()
+
+    def khong_tu_dong(self):
+        """Thẻ không rỗng (textarea, select, label...) không viết kiểu tự đóng "<textarea ... />":
+        trình duyệt bỏ qua dấu "/" và coi mọi thứ phía sau là nội dung của thẻ đó."""
+        loi = []
+        for m in re.finditer(r"<([a-zA-Z][a-zA-Z0-9]*)\b[^<>]*/\s*>", self.trang.nguon):
+            ten = m.group(1).lower()
+            if ten not in THE_RONG:
+                dong = self.trang.nguon.count("\n", 0, m.start()) + 1
+                loi.append(f"<{ten}> ở dòng {dong} viết kiểu tự đóng \"/>\"; thẻ này cần thẻ đóng </{ten}>.")
+        return self._ghi(not loi, "Thẻ không rỗng không viết kiểu tự đóng", loi)
+
+    def _cac_bieu_mau(self):
+        return [f for f in self.trang.tim("form")]
+
+    def bieu_mau(self, ten_muc, action=None, method=None, vi_tri=0):
+        """Biểu mẫu thứ `vi_tri` (đếm từ 0, theo thứ tự trong tệp) có địa chỉ nhận `action` và phương thức `method`."""
+        ds = self._cac_bieu_mau()
+        if len(ds) <= vi_tri:
+            return self._ghi(False, ten_muc, [f"Chưa thấy biểu mẫu thứ {vi_tri + 1} (<form>) trong trang; trang đang có {len(ds)} biểu mẫu."])
+        f, loi = ds[vi_tri], []
+        dich = f.tt.get("action")
+        if dich is None or not dich.strip():
+            loi.append(f"{f.ten_goi()} chưa có địa chỉ nhận (action).")
+        elif action is not None and dich.strip() != action:
+            loi.append(f"action ở dòng {f.dong} đang là \"{dich}\", đề yêu cầu \"{action}\".")
+        pt = f.tt.get("method")
+        if pt is None:
+            loi.append(f"{f.ten_goi()} chưa ghi method; không ghi thì trình duyệt mặc định gửi bằng get. Hãy ghi rõ.")
+        elif pt.strip().lower() not in ("get", "post"):
+            loi.append(f"method ở dòng {f.dong} đang là \"{pt}\"; chỉ có get hoặc post.")
+        elif method is not None and pt.strip().lower() != method:
+            ly_do = ("dữ liệu cá nhân không được nằm trên địa chỉ và lịch sử" if method == "post"
+                     else "địa chỉ kết quả cần lưu và gửi lại được")
+            loi.append(f"method ở dòng {f.dong} đang là \"{pt}\", cần \"{method}\": {ly_do}.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def o_trong_bieu_mau(self):
+        """Mọi ô nhập và nút nằm trong một biểu mẫu; không lồng biểu mẫu; option chỉ nằm trong select; nhãn không lồng nhãn."""
+        loi = []
+        for n in self.trang.tim(*(O_NHAP + ("button",))):
+            if not n.to_tien("form"):
+                loi.append(f"{n.ten_goi()} nằm ngoài mọi <form>: bấm gửi thì ô này không được gửi.")
+        for f in self.trang.tim("form"):
+            if f.to_tien("form"):
+                loi.append(f"{f.ten_goi()} nằm trong một biểu mẫu khác; không lồng biểu mẫu.")
+        for n in self.trang.tim("option"):
+            if not n.cha or n.cha.ten != "select":
+                loi.append(f"{n.ten_goi()} không nằm trực tiếp trong <select>.")
+        for s in self.trang.tim("select"):
+            for c in s.phan_tu_con():
+                if c.ten != "option":
+                    loi.append(f"{c.ten_goi()} nằm trực tiếp trong <select>; danh sách thả xuống chỉ chứa option.")
+        for n in self.trang.tim("label"):
+            if n.to_tien("label"):
+                loi.append(f"{n.ten_goi()} nằm trong một nhãn khác.")
+            for o in n.tim(*O_NHAP):
+                loi.append(f"{o.ten_goi()} nằm trong <label> ở dòng {n.dong}; theo cách của môn, nhãn đứng riêng và gắn với ô bằng for.")
+        if not self.trang.tim("form") and not self.trang.tim(*O_NHAP):
+            loi.append("Trang chưa có biểu mẫu nào.")
+        return self._ghi(not loi, "Ô nhập và nút nằm trong biểu mẫu, đúng quan hệ cha con", loi)
+
+    def _id_cua_trang(self):
+        ids = {}
+        for n in self.trang.tim():
+            if "id" in n.tt:
+                ids.setdefault(n.tt["id"].strip(), []).append(n)
+        return ids
+
+    def _nhan_cua(self, o):
+        """Các nhãn có for trùng id của ô `o`."""
+        i = o.tt.get("id", "").strip()
+        return [l for l in self.trang.tim("label") if i and l.tt.get("for", "").strip() == i]
+
+    def moi_o_co_nhan(self):
+        """Mọi ô (input, select, textarea) có id riêng và đúng một nhãn có for trùng id; mọi nhãn trỏ tới một ô có thật.
+        placeholder không thay được nhãn."""
+        loi, ids = [], self._id_cua_trang()
+        for i, ds in ids.items():
+            if len(ds) > 1:
+                loi.append(f"id=\"{i}\" dùng cho {len(ds)} phần tử (dòng " + ", ".join(str(n.dong) for n in ds) + "); id trong một trang không được trùng.")
+        for o in self.trang.tim(*O_NHAP):
+            if o.ten == "input" and o.tt.get("type", "text").lower() in ("submit", "reset", "button", "hidden"):
+                continue
+            nhan = self._nhan_cua(o)
+            if not o.tt.get("id", "").strip():
+                goi = " (chỉ có placeholder; chữ gợi ý biến mất khi gõ, không thay được nhãn)" if "placeholder" in o.tt else ""
+                loi.append(f"{o.ten_goi()} chưa có id nên không nhãn nào gắn được{goi}.")
+            elif not nhan:
+                goi = "; placeholder không thay được nhãn" if "placeholder" in o.tt else ""
+                loi.append(f"{o.ten_goi()} (id=\"{o.tt['id']}\") chưa có nhãn <label for=\"{o.tt['id']}\">{goi}.")
+            elif len(nhan) > 1:
+                loi.append(f"{o.ten_goi()} có {len(nhan)} nhãn cùng trỏ tới; mỗi ô một nhãn.")
+            elif not nhan[0].chu():
+                loi.append(f"Nhãn ở dòng {nhan[0].dong} không có chữ.")
+        for l in self.trang.tim("label"):
+            dich = l.tt.get("for")
+            if dich is None or not dich.strip():
+                loi.append(f"{l.ten_goi()} (\"{l.chu()[:30]}\") chưa có for.")
+            elif not any(n.ten in O_NHAP for n in ids.get(dich.strip(), [])):
+                goi = ""
+                gan = [n for n in self.trang.tim(*O_NHAP) if n.tt.get("name", "") == dich.strip()]
+                if gan:
+                    goi = f"; ô ở dòng {gan[0].dong} có name=\"{dich}\" nhưng id là \"{gan[0].tt.get('id', '')}\": for trỏ tới id, không trỏ tới name"
+                loi.append(f"Nhãn \"{l.chu()[:30]}\" ở dòng {l.dong} có for=\"{dich}\", không ô nào có id=\"{dich}\"{goi}.")
+        return self._ghi(not loi, "Ô nào cũng có nhãn, for của nhãn trùng id của ô", loi)
+
+    def moi_o_co_name(self):
+        """Mọi ô trong biểu mẫu có tên trường (name); thiếu name thì ô không được gửi."""
+        loi = []
+        for o in self.trang.tim(*O_NHAP):
+            if not o.tt.get("name", "").strip():
+                loi.append(f"{o.ten_goi()}" + (f" (id=\"{o.tt['id']}\")" if o.tt.get("id") else "") + " chưa có name: bấm gửi thì ô này không được gửi.")
+        if not self.trang.tim(*O_NHAP):
+            loi.append("Trang chưa có ô nhập nào.")
+        return self._ghi(not loi, "Ô nào cũng có tên trường (name)", loi)
+
+    def quy_uoc_id_name(self):
+        """Quy ước của môn: id viết thường, không dấu, nối bằng gạch ngang; name viết thường, không dấu, nối bằng gạch dưới."""
+        loi = []
+        for n in self.trang.tim():
+            i = n.tt.get("id")
+            if i is not None and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i):
+                loi.append(f"id=\"{i}\" ở dòng {n.dong}: viết thường, không dấu, nối bằng gạch ngang (ví dụ so-dien-thoai).")
+            if n.ten in O_NHAP:
+                t = n.tt.get("name")
+                if t and not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", t):
+                    loi.append(f"name=\"{t}\" ở dòng {n.dong}: viết thường, không dấu, nối bằng gạch dưới (ví dụ so_dien_thoai).")
+        return self._ghi(not loi, "id nối bằng gạch ngang, name nối bằng gạch dưới", loi)
+
+    def _tim_o(self, name):
+        return [o for o in self.trang.tim(*O_NHAP) if o.tt.get("name", "").strip() == name]
+
+    def o_nhap(self, name, ten_muc, kieu=None, nhan=None, bat_buoc=None, pattern=None, min=None, max=None,
+               maxlength=None, gia_tri=None, co_goi_y=None, khop_mau=None):
+        """Ô có name=`name`. kieu: 'text', 'email'... hoặc 'select', 'textarea'. nhan: chữ của nhãn gắn với ô.
+        bat_buoc: True/False (có hay không có required). pattern, min, max, maxlength, gia_tri (value): chuỗi đúng như đề.
+        co_goi_y: True thì cần placeholder (vẫn phải có nhãn).
+        khop_mau=([giá trị phải khớp], [giá trị phải bị từ chối]): kiểm pattern theo nghĩa thay vì so chuỗi
+        (pattern của HTML luôn so cả giá trị, như re.fullmatch)."""
+        ds = self._tim_o(name)
+        if not ds:
+            goi = ""
+            if nhan:
+                l = [x for x in self.trang.tim("label") if khop(nhan) in khop(x.chu())]
+                if l:
+                    o = self._id_cua_trang().get(l[0].tt.get("for", "").strip(), [])
+                    o = [x for x in o if x.ten in O_NHAP]
+                    goi = (f" Ô gắn với nhãn \"{nhan}\" (dòng {o[0].dong}) đang có name=\"{o[0].tt.get('name', '')}\"." if o
+                           else f" Có nhãn \"{nhan}\" ở dòng {l[0].dong} nhưng chưa gắn được với ô nào.")
+            return self._ghi(False, ten_muc, [f"Chưa có ô nào có name=\"{name}\".{goi}"])
+        o, loi = ds[0], []
+        if kieu in ("select", "textarea"):
+            if o.ten != kieu:
+                loi.append(f"{o.ten_goi()}: dữ liệu này cần <{kieu}>.")
+        elif kieu is not None:
+            thuc = o.tt.get("type", "text").strip().lower() if o.ten == "input" else o.ten
+            if thuc != kieu:
+                loi.append(f"{o.ten_goi()} đang là kiểu \"{thuc}\", đề cần kiểu \"{kieu}\".")
+        if nhan is not None:
+            l = self._nhan_cua(o)
+            if not l:
+                loi.append(f"{o.ten_goi()} chưa có nhãn gắn bằng for trùng id" + (f" (id đang là \"{o.tt.get('id')}\")." if o.tt.get("id") else " (ô chưa có id)."))
+            elif khop(nhan) not in khop(l[0].chu()):
+                loi.append(f"Nhãn của ô đang là \"{l[0].chu()}\", đề cần \"{nhan}\".")
+        if bat_buoc is True and "required" not in o.tt:
+            loi.append(f"{o.ten_goi()} chưa có required: để trống vẫn gửi được.")
+        if bat_buoc is False and "required" in o.tt:
+            loi.append(f"{o.ten_goi()} có required, nhưng theo đề ô này được để trống.")
+        for ten_tt, mong in (("pattern", pattern), ("min", min), ("max", max), ("maxlength", maxlength), ("value", gia_tri)):
+            if mong is None:
+                continue
+            thuc = o.tt.get(ten_tt)
+            if thuc is None:
+                loi.append(f"{o.ten_goi()} chưa có {ten_tt}=\"{mong}\".")
+            elif thuc.strip() != str(mong):
+                loi.append(f"{o.ten_goi()}: {ten_tt} đang là \"{thuc}\", đề cần \"{mong}\".")
+        if khop_mau is not None:
+            mau = o.tt.get("pattern")
+            if mau is None:
+                loi.append(f"{o.ten_goi()} chưa có pattern: giá trị sai dạng vẫn được gửi.")
+            else:
+                try:
+                    bt = re.compile(mau)
+                    for g in khop_mau[0]:
+                        if not bt.fullmatch(g):
+                            loi.append(f"pattern=\"{mau}\" ở dòng {o.dong} từ chối \"{g}\", nhưng theo đề giá trị này hợp lệ.")
+                    for g in khop_mau[1]:
+                        if bt.fullmatch(g):
+                            loi.append(f"pattern=\"{mau}\" ở dòng {o.dong} vẫn nhận \"{g}\", nhưng theo đề giá trị này sai.")
+                except re.error:
+                    loi.append(f"pattern=\"{mau}\" ở dòng {o.dong} viết sai cú pháp mẫu.")
+        if co_goi_y and not o.tt.get("placeholder", "").strip():
+            loi.append(f"{o.ten_goi()} chưa có chữ gợi ý (placeholder) như đề yêu cầu.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def nhom_chon(self, name, ten_muc, kieu="radio", cac_gia_tri=None, cac_nhan=None, bat_buoc=None):
+        """Nhóm nút chọn một (radio) hoặc ô đánh dấu (checkbox): các nút có value trong `cac_gia_tri` cùng name=`name`,
+        mỗi nút có nhãn (chữ trong `cac_nhan` nếu có); bat_buoc=True với radio: ít nhất một nút có required."""
+        loi = []
+        nut = [o for o in self.trang.tim("input") if o.tt.get("type", "").strip().lower() == kieu]
+        if not nut:
+            return self._ghi(False, ten_muc, [f"Chưa có ô <input type=\"{kieu}\"> nào."])
+        gia_tri = list(cac_gia_tri or [o.tt.get("value", "") for o in nut if o.tt.get("name") == name])
+        thanh_vien = []
+        for i, g in enumerate(gia_tri):
+            co = [o for o in nut if o.tt.get("value", "").strip() == g]
+            if not co and cac_nhan:
+                co = [o for o in nut if any(khop(cac_nhan[i]) in khop(l.chu()) for l in self._nhan_cua(o))]
+                if co:
+                    loi.append(f"{co[0].ten_goi()} (nhãn \"{cac_nhan[i]}\") đang có value=\"{co[0].tt.get('value', '')}\", đề cần value=\"{g}\".")
+            if not co:
+                loi.append(f"Chưa có nút <input type=\"{kieu}\"> nào có value=\"{g}\".")
+                continue
+            thanh_vien.append(co[0])
+        for o in thanh_vien:
+            if o.tt.get("name", "").strip() != name:
+                loi.append(f"{o.ten_goi()} (value=\"{o.tt.get('value', '')}\") đang có name=\"{o.tt.get('name', '')}\", cần name=\"{name}\""
+                           + (": khác name là thành nhóm riêng, chọn được cả hai nút." if kieu == "radio" else "."))
+        if cac_nhan:
+            for o, chu in zip(thanh_vien, cac_nhan):
+                l = self._nhan_cua(o)
+                if not l:
+                    loi.append(f"{o.ten_goi()} chưa có nhãn gắn bằng for trùng id.")
+                elif khop(chu) not in khop(l[0].chu()):
+                    loi.append(f"Nhãn của {o.ten_goi()} đang là \"{l[0].chu()}\", đề cần \"{chu}\".")
+        if bat_buoc is True and kieu == "radio" and thanh_vien and not any("required" in o.tt for o in thanh_vien):
+            loi.append(f"Nhóm name=\"{name}\" chưa có required ở nút nào: không chọn vẫn gửi được.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def danh_sach_chon(self, name, ten_muc, cac_lua_chon, nhan=None):
+        """Danh sách thả xuống <select name=`name`> có đúng các lựa chọn [(value, chữ hiện), ...] theo thứ tự."""
+        ds = [s for s in self.trang.tim("select") if s.tt.get("name", "").strip() == name]
+        if not ds:
+            co = [o for o in self._tim_o(name)]
+            goi = f" Ô name=\"{name}\" đang là {co[0].ten_goi()}; khách phải chọn trong danh sách cho sẵn." if co else ""
+            return self._ghi(False, ten_muc, [f"Chưa có <select name=\"{name}\">.{goi}"])
+        s, loi = ds[0], []
+        op = [c for c in s.phan_tu_con() if c.ten == "option"]
+        thuc = [(o.tt.get("value"), o.chu()) for o in op]
+        for o in op:
+            if o.tt.get("value") is None:
+                loi.append(f"{o.ten_goi()} (\"{o.chu()}\") chưa có value: giá trị gửi đi sẽ là chữ hiện ra.")
+        if len(op) != len(cac_lua_chon):
+            loi.append(f"Danh sách ở dòng {s.dong} có {len(op)} lựa chọn, đề có {len(cac_lua_chon)}.")
+        else:
+            for (gt, chu), (tgt, tchu) in zip(cac_lua_chon, thuc):
+                if tgt is not None and (tgt != gt or khop(tchu) != khop(chu)):
+                    loi.append(f"Lựa chọn \"{tchu}\" (value=\"{tgt}\") chưa khớp đề: cần \"{chu}\" (value=\"{gt}\"), đúng thứ tự.")
+        if nhan is not None:
+            l = self._nhan_cua(s)
+            if not l:
+                loi.append(f"{s.ten_goi()} chưa có nhãn gắn bằng for trùng id.")
+            elif khop(nhan) not in khop(l[0].chu()):
+                loi.append(f"Nhãn của danh sách đang là \"{l[0].chu()}\", đề cần \"{nhan}\".")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def nut(self, kieu, chu, ten_muc):
+        """Có <button type=`kieu`> chữ `chu` nằm trong biểu mẫu."""
+        ds = [b for b in self.trang.tim("button") if khop(chu) in khop(b.chu())]
+        if not ds:
+            return self._ghi(False, ten_muc, [f"Chưa có nút <button> chữ \"{chu}\" ({self._vi_tri_chu(chu)})."])
+        b, loi = ds[0], []
+        if b.tt.get("type", "").strip().lower() != kieu:
+            loi.append(f"{b.ten_goi()} cần type=\"{kieu}\"" + (f", đang là \"{b.tt.get('type')}\"." if "type" in b.tt else "."))
+        if not b.to_tien("form"):
+            loi.append(f"{b.ten_goi()} nằm ngoài <form>.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    # ---------- bổ sung ở Session 03: thẻ ngữ nghĩa ----------
+    @staticmethod
+    def vung_tinh(n):
+        """Vai trò vùng (landmark) mà Chrome gán cho phần tử `n`, ước lượng từ cây như đã viết; None nếu không là vùng.
+        header/footer chỉ là vùng khi không nằm trong article, aside, main, nav, section; aside khi không nằm trong
+        article, aside, nav, section. Đã đối chiếu với cây trợ năng thật của Chrome trên các tệp của ngân hàng bài tập."""
+        if n.ten == "nav":
+            return "navigation"
+        if n.ten == "main":
+            return "main"
+        if n.ten in ("header", "footer") and not n.to_tien(*TO_TIEN_CAT_VUNG):
+            return "banner" if n.ten == "header" else "contentinfo"
+        if n.ten == "aside" and not n.to_tien("article", "aside", "nav", "section"):
+            return "complementary"
+        return None
+
+    def so_vung(self, ten_muc, dung=None, it_nhat=None, phai_co=()):
+        """Số vùng (landmark) ước lượng như Chrome: đúng `dung` hoặc ít nhất `it_nhat`; `phai_co`: các vai trò phải có."""
+        vt = [(n, self.vung_tinh(n)) for n in self.trang.tim()]
+        vt = [(n, v) for n, v in vt if v]
+        loi = []
+        co = ", ".join(f"{v} ({n.ten_goi()})" for n, v in vt) or "không có vùng nào"
+        if dung is not None and len(vt) != dung:
+            loi.append(f"Trang có {len(vt)} vùng, đề cần {dung}. Đang có: {co}.")
+        if it_nhat is not None and len(vt) < it_nhat:
+            loi.append(f"Trang có {len(vt)} vùng, cần ít nhất {it_nhat}. Đang có: {co}.")
+        for v in phai_co:
+            if v not in [x for _, x in vt]:
+                loi.append(f"Chưa có vùng {v}. Đang có: {co}.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def mot_main(self):
+        """Đúng một <main>; main không nằm trong header, footer, nav, aside, article, section."""
+        ds, loi = self.trang.tim("main"), []
+        if len(ds) != 1:
+            loi.append(f"Trang cần đúng một <main> (nội dung chính), đang có {len(ds)}" + (": " + ", ".join(n.ten_goi() for n in ds) if ds else "") + ".")
+        for n in ds:
+            t = n.to_tien("header", "footer", "nav", "aside", "article", "section")
+            if t:
+                loi.append(f"{n.ten_goi()} nằm trong {t.ten_goi()}; nội dung chính không nằm trong vùng khác.")
+        return self._ghi(not loi, "Đúng một main (nội dung chính)", loi)
+
+    def vung(self, the, ten_muc, so_luong=1, truc_tiep_body=True, chua=()):
+        """Có `so_luong` phần tử `the`; truc_tiep_body: là con trực tiếp của body; chua: các thẻ phải có bên trong."""
+        ds = self.trang.tim(the)
+        loi = []
+        if len(ds) != so_luong:
+            goi = ""
+            if not ds:
+                goi = self._goi_y_div(the)
+            loi.append(f"Trang cần {so_luong} <{the}>, đang có {len(ds)}.{goi}")
+        for n in ds:
+            if truc_tiep_body and (not n.cha or n.cha.ten != "body"):
+                loi.append(f"{n.ten_goi()} đang nằm trong <{n.cha.ten if n.cha else '?'}>, cần là con trực tiếp của body.")
+            for c in chua:
+                if not n.tim(c):
+                    loi.append(f"{n.ten_goi()} chưa chứa <{c}>.")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def _goi_y_div(self, the):
+        for n in self.trang.tim("div", "span", "p"):
+            ten = " ".join([n.tt.get("class", ""), n.tt.get("id", "")]).lower()
+            if any(t == the for tu, t in TU_VUNG if re.search(rf"(^|[\s_-]){tu}([\s_-]|$)", ten)):
+                return f" Vùng này đang viết bằng {n.ten_goi()} (class/id \"{ten.strip()}\")."
+        return ""
+
+    def thu_tu_vung(self, cac_the, ten_muc):
+        """Các thẻ `cac_the` là con trực tiếp của body và xuất hiện theo đúng thứ tự đã cho (bỏ qua thẻ khác như hr)."""
+        body = self.trang.tim("body")
+        con = [c.ten for c in body[0].phan_tu_con()] if body else []
+        thuc = [t for t in con if t in cac_the]
+        loi = [] if thuc == list(cac_the) else [f"Các vùng ngay trong body đang theo thứ tự: {', '.join(thuc) or 'không có'}; cần: {', '.join(cac_the)}."]
+        return self._ghi(not loi, ten_muc, loi)
+
+    def nav_co_lien_ket(self, ten_muc, so_it_nhat=2, cac_lien_ket=()):
+        """Có <nav> chứa ít nhất `so_it_nhat` liên kết; cac_lien_ket: [(chữ bấm, href), ...] phải nằm trong nav."""
+        ds, loi = self.trang.tim("nav"), []
+        if not ds:
+            return self._ghi(False, ten_muc, ["Chưa có <nav> (thanh điều hướng)." + self._goi_y_div("nav")])
+        a = [x for n in ds for x in n.tim("a")]
+        if len(a) < so_it_nhat:
+            loi.append(f"Thanh điều hướng đang có {len(a)} liên kết, cần ít nhất {so_it_nhat}.")
+        for chu, href in cac_lien_ket:
+            co = [x for x in a if khop(chu) in khop(x.chu())]
+            if not co:
+                ngoai = [x for x in self.trang.tim("a") if khop(chu) in khop(x.chu())]
+                loi.append(f"Liên kết \"{chu}\" " + (f"đang ở dòng {ngoai[0].dong}, ngoài <nav>." if ngoai else "chưa có."))
+            elif co[0].tt.get("href", "").strip() != href:
+                loi.append(f"Liên kết \"{chu}\" (dòng {co[0].dong}) đang trỏ tới \"{co[0].tt.get('href', '')}\", đề cần \"{href}\".")
+        return self._ghi(not loi, ten_muc, loi)
+
+    def lien_ket_trong_trang(self):
+        """Mọi liên kết href="#..." trỏ tới một id có thật trong trang."""
+        ids, loi = self._id_cua_trang(), []
+        noi_bo = [a for a in self.trang.tim("a") if a.tt.get("href", "").strip().startswith("#")]
+        for a in noi_bo:
+            dich = a.tt["href"].strip()[1:]
+            if not dich:
+                loi.append(f"{a.ten_goi()} có href=\"#\": chưa trỏ tới đâu.")
+            elif dich not in ids:
+                loi.append(f"{a.ten_goi()} trỏ tới \"#{dich}\" nhưng trang không có phần tử id=\"{dich}\".")
+        if not noi_bo:
+            return None
+        return self._ghi(not loi, "Liên kết trong trang (#...) trỏ tới id có thật", loi)
+
+    def khong_div_thay_vung(self):
+        """Không dùng div (hay span, p) có class, id mang tên vùng thay cho thẻ ngữ nghĩa có sẵn."""
+        loi = []
+        for n in self.trang.tim("div", "span"):
+            ten = " ".join([n.tt.get("class", ""), n.tt.get("id", "")]).lower()
+            for tu, the in TU_VUNG:
+                if re.search(rf"(^|[\s_-]){tu}([\s_-]|$)", ten):
+                    loi.append(f"{n.ten_goi()} có class/id \"{ten.strip()}\": vùng này có thẻ ngữ nghĩa riêng là <{the}>.")
+                    break
+        return self._ghi(not loi, "Không dùng div có tên vùng thay cho thẻ ngữ nghĩa", loi)
+
+    def head_dung_cho(self):
+        """head chỉ là phần đầu trang (con của html); trong body, phần đầu trang hiển thị là header."""
+        loi = [f"{n.ten_goi()} nằm trong <{n.cha.ten}>: trong body, phần đầu trang hiển thị viết bằng <header>, không phải <head>."
+               for n in self.trang.tim("head") if n.cha and n.cha.ten != "html"]
+        return self._ghi(not loi, "head chỉ dùng cho phần đầu trang (không nhầm với header)", loi)
+
+    def section_co_tieu_de(self):
+        """Mỗi section, article có tiêu đề (h1 đến h6) của chính nó."""
+        loi = []
+        for n in self.trang.tim("section", "article"):
+            rieng = [h for h in n.tim(*TIEU_DE) if h.to_tien("section", "article") is n]
+            if not rieng:
+                loi.append(f"{n.ten_goi()} chưa có tiêu đề: {('mục' if n.ten == 'section' else 'bài viết')} phải có tiêu đề; không có thì đó không phải một mục (dùng div hoặc bỏ thẻ).")
+        if not self.trang.tim("section", "article"):
+            return None
+        return self._ghi(not loi, "section, article nào cũng có tiêu đề", loi)
+
     # ---------- kết luận ----------
     def ket_luan(self, thoat=True):
         try:
@@ -769,7 +1306,10 @@ class BaiKiem:
         except ValueError:
             ten_tep = self.tep
         print(f"Kiểm bài {self.ma_bai} - tệp: {ten_tep}")
-        for dat, ten_muc, chi_tiet in self.kq:
+        moc = getattr(self, "_moc_nhom", {})   # chỉ có khi bài gọi nhom(); không gọi thì đầu ra như bản Session 01
+        for i, (dat, ten_muc, chi_tiet) in enumerate(self.kq):
+            if i in moc:
+                print(moc[i])
             print(("  Đạt       " if dat else "  Chưa đạt  ") + ten_muc)
             for d in chi_tiet:
                 print("              - " + d)
