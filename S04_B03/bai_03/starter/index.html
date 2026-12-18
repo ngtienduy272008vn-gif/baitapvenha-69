@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt hàng Ba Lô Mây Trắng</title>
+  </head>
+  <body>
+    <header>
+      <p>Ba Lô Mây Trắng</p>
+      <nav>
+        <ul>
+          <li><a href="#san-pham">Sản phẩm</a></li>
+          <li><a href="#dat-mua">Đặt mua</a></li>
+          <li><a href="#luu-y">Lưu ý giao hàng</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Cổng đăng ký và đặt hàng trực tuyến</h1>
+      <p>Tạo tài khoản và đặt ba lô trong một lần gửi. Cửa hàng gọi điện xác nhận đơn trong một ngày làm việc.</p>
+      <section id="san-pham">
+        <h2>Sản phẩm</h2>
+        <article>
+          <h3>Ba lô Mây 20</h3>
+          <p>Ba lô vải dung tích 20 lít, chống nước nhẹ, có ngăn riêng cho máy tính xách tay 15,6 inch.</p>
+          <p>Giá bán: 320.000 đồng.</p>
+        </article>
+      </section>
+      <section id="dat-mua">
+        <h2>Đăng ký và đặt mua</h2>
+        <p>Điền thông tin tài khoản và đơn hàng, rồi bấm Đặt mua.</p>
+        <form action="/dat-mua" method="post">
+          <label for="ho-ten">Họ tên</label>
+          <input type="text" name="ho_ten" id="ho-ten">
+          <br>
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email">
+          <br>
+          <label for="mat-khau">Mật khẩu</label>
+          <input type="password" name="mat_khau" id="mat-khau">
+          <br>
+          <label for="so-dien-thoai">Số điện thoại</label>
+          <input type="tel" name="so_dien_thoai" id="so-dien-thoai">
+          <br>
+          <label for="so-luong">Số lượng</label>
+          <input type="number" name="so_luong" id="so-luong">
+          <br>
+          <label for="ngay-nhan">Ngày nhận hàng</label>
+          <input type="date" name="ngay_nhan" id="ngay-nhan">
+          <br>
+          <button type="submit">Đặt mua</button>
+        </form>
+      </section>
+    </main>
+    <aside id="luu-y">
+      <h2>Lưu ý giao hàng</h2>
+      <ul>
+        <li>Giao trong giờ hành chính, từ thứ Hai đến thứ Bảy.</li>
+        <li>Thêu tên cần thêm 2 ngày làm việc.</li>
+        <li>Đổi trả trong 7 ngày nếu ba lô còn nguyên nhãn.</li>
+      </ul>
+    </aside>
+    <footer>
+      <p>Ba Lô Mây Trắng là cửa hàng hư cấu của bài thực hành.</p>
+      <p>Hỗ trợ đơn hàng từ 8 giờ đến 17 giờ, thứ Hai đến thứ Bảy.</p>
+    </footer>
+  </body>
+</html>

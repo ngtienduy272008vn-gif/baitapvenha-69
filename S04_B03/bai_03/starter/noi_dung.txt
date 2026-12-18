@@ -1,0 +1,43 @@
+Nội dung của trang "Cổng đăng ký và đặt hàng". Chép chữ từ đây vào index.html, không đổi câu chữ.
+Các dòng trong ngoặc đơn là ghi chú cho bạn, không đưa vào trang.
+
+Tên trang trên tab: Đặt hàng Ba Lô Mây Trắng
+
+(Phần đầu trang hiển thị)
+Ba Lô Mây Trắng
+(Thanh điều hướng: ba liên kết tới ba phần của trang, xem đề bài)
+Sản phẩm
+Đặt mua
+Lưu ý giao hàng
+
+(Nội dung chính)
+Cổng đăng ký và đặt hàng trực tuyến
+Tạo tài khoản và đặt ba lô trong một lần gửi. Cửa hàng gọi điện xác nhận đơn trong một ngày làm việc.
+
+Sản phẩm
+
+Ba lô Mây 20
+Ba lô vải dung tích 20 lít, chống nước nhẹ, có ngăn riêng cho máy tính xách tay 15,6 inch.
+Giá bán: 320.000 đồng.
+
+Đăng ký và đặt mua
+Điền thông tin tài khoản và đơn hàng, rồi bấm Đặt mua.
+(biểu mẫu đặt mua nằm ở đây, các ô ghi trong đề bài)
+
+(Nội dung phụ)
+Lưu ý giao hàng
+Giao trong giờ hành chính, từ thứ Hai đến thứ Bảy.
+Thêu tên cần thêm 2 ngày làm việc.
+Đổi trả trong 7 ngày nếu ba lô còn nguyên nhãn.
+
+(Chân trang)
+Ba Lô Mây Trắng là cửa hàng hư cấu của bài thực hành.
+Hỗ trợ đơn hàng từ 8 giờ đến 17 giờ, thứ Hai đến thứ Bảy.
+
+(Phần dưới chỉ dùng cho bài S04-B07)
+
+Tra cứu đơn hàng
+Mã đơn gồm chữ MT và 6 chữ số, ghi trong tin nhắn xác nhận.
+(biểu mẫu tra cứu và bảng phí giao hàng ghi trong đề bài)
+Phí giao hàng theo tỉnh thành:
+Đơn từ 2 ba lô được miễn phí giao hàng.
