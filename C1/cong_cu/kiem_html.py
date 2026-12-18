@@ -8,6 +8,9 @@ khong_dung_s03, khong_tu_dong, bieu_mau, o_trong_bieu_mau, moi_o_co_nhan, moi_o_
 nhom_chon, danh_sach_chon, nut, mot_main, vung, thu_tu_vung, nav_co_lien_ket, lien_ket_trong_trang,
 khong_div_thay_vung, head_dung_cho, section_co_tieu_de, so_vung (và hàm phụ vung_tinh, ước lượng vùng như Chrome).
 
+Session 04 (buổi thực hành) thêm một hàm ở cuối lớp BaiKiem, không đổi hành vi hàm cũ: o_thuoc_tinh
+(kiểm thuộc tính bất kỳ của một ô theo name, dùng cho minlength).
+
 Chỉ dùng thư viện chuẩn của Python (từ bản 3.10). Mỗi bài có một tệp kiem_tra.py ngắn
 gọi các hàm ở đây; sinh viên chạy:  python kiem_tra.py
 
@@ -41,9 +44,8 @@ THE_CHI_NHAC = {"div", "span"}
 
 # ----- Session 03: biểu mẫu và thẻ ngữ nghĩa -----
 THE_DA_HOC_S03 = {"form", "input", "button", "select", "option", "textarea", "label",
-                  "header", "nav", "main", "section", "article", "aside", "footer", "div",
-                  "fieldset", "legend"}  # fieldset + legend: được phép gom nhóm nút chọn (không bắt buộc)
-THE_CHUA_HOC_S03 = {"datalist", "optgroup", "output", "address", "search",
+                  "header", "nav", "main", "section", "article", "aside", "footer", "div"}
+THE_CHUA_HOC_S03 = {"legend", "datalist", "optgroup", "output", "address", "search",
                     "details", "summary", "dialog", "meter", "progress"}  # fieldset, figure... đã có trong THE_CHUA_HOC
 KIEU_O_DA_HOC = ("text", "password", "email", "number", "date", "tel", "radio", "checkbox")
 O_NHAP = ("input", "select", "textarea")
@@ -56,7 +58,7 @@ THUOC_TINH_DA_HOC_S03 = {
     "label": {"for"},
     "button": {"type"},
     "header": set(), "nav": set(), "main": set(), "section": set(), "article": set(),
-    "aside": set(), "footer": set(), "div": set(), "fieldset": set(), "legend": set(),
+    "aside": set(), "footer": set(), "div": set(),
 }
 THUOC_TINH_CHUNG_S03 = {"id", "class"}
 THUOC_TINH_CHUA_HOC_S03 = {"role", "tabindex", "hidden", "autofocus", "novalidate", "formnovalidate", "checked",
@@ -1298,6 +1300,29 @@ class BaiKiem:
         if not self.trang.tim("section", "article"):
             return None
         return self._ghi(not loi, "section, article nào cũng có tiêu đề", loi)
+
+    # ---------- bổ sung ở Session 04 (không đổi hành vi các hàm phía trên) ----------
+    def o_thuoc_tinh(self, name, ten_muc, cac_thuoc_tinh):
+        """Ô đầu tiên có name=`name` mang đúng các thuộc tính trong `cac_thuoc_tinh` = {tên: giá trị}.
+        Giá trị là chuỗi: thuộc tính phải có đúng giá trị đó; True: chỉ cần có; None: không được có.
+        Dùng cho thuộc tính mà o_nhap() không kiểm, ví dụ minlength (giới thiệu ở buổi thực hành Session 04)."""
+        ds = self._tim_o(name)
+        if not ds:
+            return self._ghi(False, ten_muc, [f"Chưa có ô nào có name=\"{name}\"."])
+        o, loi = ds[0], []
+        for ten_tt, mong in cac_thuoc_tinh.items():
+            thuc = o.tt.get(ten_tt)
+            if mong is None:
+                if thuc is not None:
+                    loi.append(f"{o.ten_goi()} có {ten_tt}, nhưng theo đề ô này không cần thuộc tính đó.")
+            elif mong is True:
+                if thuc is None:
+                    loi.append(f"{o.ten_goi()} chưa có thuộc tính {ten_tt}.")
+            elif thuc is None:
+                loi.append(f"{o.ten_goi()} chưa có {ten_tt}=\"{mong}\".")
+            elif thuc.strip() != str(mong):
+                loi.append(f"{o.ten_goi()}: {ten_tt} đang là \"{thuc}\", đề cần \"{mong}\".")
+        return self._ghi(not loi, ten_muc, loi)
 
     # ---------- kết luận ----------
     def ket_luan(self, thoat=True):

@@ -1,37 +1,44 @@
-## C1. Ô tra phòng học của lớp
+## C1. Một tệp CSS cho hai trang của tiệm sửa giày
 
 - Mức: Cơ bản (bắt buộc khi được giao)
 - Mức AI: AI-0
-- Kiến thức: biểu mẫu, địa chỉ nhận, phương thức gửi, nhãn, tên trường (Lesson 01)
+- Kiến thức: ba chỗ đặt CSS, tệp CSS ngoài, thẻ `link`, xếp chồng (Lesson 01)
 
-**Bối cảnh.** Sáng nào nhóm chat lớp CNTT2 cũng có người hỏi "hôm nay phòng B2-105 học môn gì". Bạn Hòa làm trang "Tra phòng học": gõ mã phòng, bấm Tra là ra lịch dùng phòng. Lớp trưởng muốn tra xong thì chép được địa chỉ kết quả gửi vào nhóm, bạn khác bấm vào là thấy ngay.
+**Bối cảnh.** Tiệm sửa giày Đế Bền có hai trang: bảng giá và liên hệ. Bạn Vy, con chủ tiệm, đã thử tô màu tiêu đề: trang bảng giá dùng thẻ `style`, trang liên hệ ghi thẳng `style="..."` trên tiêu đề. Chủ tiệm muốn đổi màu tiêu đề một lần là cả hai trang đổi theo, không phải sửa từng trang.
 
 **Giao diện mẫu.** Trang hoàn thành phải trông như ảnh dưới đây (thanh trên cùng của ảnh là tên tab). Ảnh để đối chiếu; yêu cầu chấm vẫn theo đề.
 
-Ở điện thoại (390 px):
+Trang `index.html` ở điện thoại (390 px):
 
-![Giao diện mẫu C1, 390 px](mau/mau_390.png)
+![Giao diện mẫu C1, index.html, 390 px](mau/mau_390.png)
 
-Ở máy tính (1280 px):
+Trang `index.html` ở máy tính (1280 px):
 
-![Giao diện mẫu C1, 1280 px](mau/mau_1280.png)
+![Giao diện mẫu C1, index.html, 1280 px](mau/mau_1280.png)
 
-**Yêu cầu.** Thêm phần tra phòng vào chỗ đánh dấu trong tệp:
+Trang `lien-he.html` ở điện thoại (390 px):
 
-- Dữ liệu gửi tới địa chỉ nhận `/tra-phong`; địa chỉ kết quả chép và gửi lại được.
-- Một ô chữ có nhãn "Mã phòng": bấm vào chữ "Mã phòng" thì con trỏ vào ô. Máy chủ đọc mã phòng ở tên trường `phong`.
-- Một nút "Tra" để gửi. Giữ nguyên các dòng còn lại.
+![Giao diện mẫu C1, lien-he.html, 390 px](mau/mau_lien_he_390.png)
+
+Trang `lien-he.html` ở máy tính (1280 px):
+
+![Giao diện mẫu C1, lien-he.html, 1280 px](mau/mau_lien_he_1280.png)
+
+**Yêu cầu.**
+
+- Tạo tệp `css/style.css` và nối vào cả hai trang. Hai trang không còn CSS trong trang và CSS nội tuyến.
+- Tiêu đề trang (`h1`) màu `#8a3b12`; tiêu đề mục (`h2`) màu `#5c4033`. Giữ nguyên nội dung hai trang.
 
 Tệp phát: `C1.zip` (link sẽ gắn trên LMS).
 
-**Đầu vào.** `starter/index.html`.
+**Đầu vào.** Thư mục `starter/` gồm `index.html`, `lien-he.html`.
 
-**Đầu ra.** Tệp `index.html`. Ví dụ đọc trên thanh địa chỉ:
+**Đầu ra.** Thư mục `starter/` có thêm `css/style.css`. Đo ở ngăn Computed (F12) trên cả hai trang:
 
-| Thao tác | Thanh địa chỉ sau khi bấm Tra |
+| Phần tử | Kiểu tính toán |
 |---|---|
-| Mở tệp trực tiếp, gõ `B2-105`, bấm Tra | Địa chỉ kết thúc bằng `/tra-phong?phong=B2-105` |
+| `h1` | `color: rgb(138, 59, 18)` |
+| `h2` | `color: rgb(92, 64, 51)` |
+| Sửa màu `h1` trong tệp thành `#5c4033`, tải lại hai trang | Cả hai `h1` thành `rgb(92, 64, 51)` (thử xong trả lại màu cũ) |
 
-Mở tệp trực tiếp thì trang báo không tìm thấy tệp: đó là bình thường, vì không có máy chủ. Phần đứng trước `tra-phong` tùy hệ điều hành và nơi bạn lưu tệp (trên Windows thường là `file:///D:`); chỉ cần đoạn từ `tra-phong` trở đi đúng như bảng.
-
-**Tự kiểm.** Trong thư mục `C1`, chạy `python kiem_tra.py`.
+**Tự kiểm.** Trong thư mục `C1`, chạy `python kiem_tra.py` (macOS, Linux: `python3 kiem_tra.py`).

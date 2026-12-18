@@ -1,28 +1,28 @@
-"""Bài C1 - kiểm cấu trúc.  Chạy:  python kiem_tra.py   (kiểm starter/index.html)
-Kiểm tệp khác:  python kiem_tra.py duong/dan/index.html
+"""Bài C1 - kiểm cấu trúc.  Chạy:  python kiem_tra.py   (kiểm starter/index.html, starter/lien-he.html, starter/css/style.css)
+Kiểm thư mục khác:  python kiem_tra.py duong/dan/index.html
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cong_cu"))
 try:
-    from kiem_html import BaiKiem
+    from kiem_css import BaiKiemCss
 except ImportError:
-    sys.exit("Không thấy cong_cu/kiem_html.py. Giữ nguyên thư mục cong_cu nằm cạnh thư mục bài tập.")
+    sys.exit("Không thấy cong_cu/kiem_css.py và cong_cu/kiem_html.py. Giữ nguyên thư mục cong_cu nằm cạnh thư mục bài tập.")
 
-k = BaiKiem(__file__, "C1")
-k.bo_khung(tieu_de="Tra phòng học")
+k = BaiKiemCss(__file__, "C1")
+k.bo_khung(tieu_de="Tiệm sửa giày Đế Bền")
 k.dong_the()
 k.long_nhau()
-k.khong_dung_s03()
-k.dan_y([(1, "Tra phòng học của lớp CNTT2")])
-k.bieu_mau("Biểu mẫu gửi tới /tra-phong, địa chỉ kết quả lưu và gửi lại được", action="/tra-phong", method="get")
-k.o_trong_bieu_mau()
-k.o_nhap("phong", "Ô mã phòng: kiểu ô chữ, tên trường phong, nhãn \"Mã phòng\"", kieu="text", nhan="Mã phòng")
-k.moi_o_co_nhan()
-k.moi_o_co_name()
-k.quy_uoc_id_name()
-k.nut("submit", "Tra", "Nút \"Tra\" gửi biểu mẫu")
-k.noi_dung("Gõ mã phòng in trên thời khóa biểu", "p", "Đoạn giới thiệu còn nguyên")
-k.noi_dung("ví dụ B2-105", "p", "Dòng ghi chú về mã phòng còn nguyên")
+k.khong_dung_s05()
+k.nhom("Nối tệp CSS ngoài cho hai trang")
+k.co_tep_css()
+k.lien_ket_css()
+k.lien_ket_css(trang="lien-he.html")
+k.khong_css_trong_trang()
+k.khong_css_trong_trang(trang="lien-he.html")
+k.nhom("Tệp css/style.css")
+k.kiem_tep_css(cac_trang=("lien-he.html",))
+k.quy_tac("h1", {"color": "#8a3b12"}, "Tiêu đề trang (h1) màu #8a3b12")
+k.quy_tac("h2", {"color": "#5c4033"}, "Tiêu đề mục (h2) màu #5c4033")
 k.ket_luan()
