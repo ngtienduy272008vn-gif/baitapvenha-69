@@ -1,0 +1,29 @@
+/* Tiệm In Mực Tím - kiểu của trang */
+
+body {
+  background-color: #faf7fc; color: #2a2433; 
+  font-size: 16px; 
+  line-height: 1.6;
+  font-family: 'Source Sans 3', Arial, sans-serif;
+} 
+.site-name {
+  font-size: 20px;
+  color: #4b2a75;
+  font-weight: 700;
+  font-family: Montserrat,Arial, Helvetica, sans-serif;
+}
+nav a {
+  font-weight: 700;
+  color: #4b2a75;
+  text-decoration: none;
+}
+h2 {
+  font-size: 24px;
+  color: #4b2a75;
+  font-family: Montserrat,Arial, Helvetica, sans-serif;
+}
+footer p{
+  font-size: 14px;
+  color: #5d5666;
+}
+
