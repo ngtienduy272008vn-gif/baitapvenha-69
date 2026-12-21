@@ -1,0 +1,42 @@
+Tên trang trên tab: Tiệm In Mực Tím - In tài liệu cho sinh viên
+
+== Phần đầu trang ==
+Tên tiệm: Tiệm In Mực Tím
+Thanh điều hướng, ba liên kết: Dịch vụ | Khách nói gì | Liên hệ
+
+== Khối tiêu đề lớn (thành phần Hero) ==
+Tiêu đề: In giáo trình, đồ án lấy ngay trong 15 phút
+Câu dẫn: Gửi tệp trước khi tới, đến nơi là có bản in. Mở cửa từ 7 giờ đến 21 giờ, cả Chủ nhật.
+Nút chính: Gửi tệp in  (địa chỉ https://example.com/gui-tep)
+Nút phụ: Xem dịch vụ  (tới mục Dịch vụ)
+
+== Mục "Dịch vụ" ==
+Ảnh: images/quay-in.png, chữ thay thế: Quầy in của tiệm với hai máy in và chồng đồ án đã đóng gáy
+Bốn dịch vụ:
+In đen trắng và in màu khổ A4, A3.
+Đóng gáy lò xo, đóng bìa cứng cho đồ án.
+Ép plastic thẻ sinh viên.
+Scan tài liệu, gửi lại qua thư điện tử.
+
+== Mục "Khách nói gì" ==
+Câu trích: Tối trước hạn nộp đồ án, mình gửi tệp lúc 20 giờ, 20 giờ 15 đã cầm bản đóng gáy về. Từ đó cả nhóm chỉ in ở đây.
+Người nói: Lã Minh Khuê, sinh viên năm ba ngành Kiến trúc
+
+== Mục "Liên hệ" ==
+Số 12 ngõ Hoa Sữa, cạnh cổng sau của trường. Điện thoại 0912 345 678.
+Nút chính: Gửi tệp in  (địa chỉ https://example.com/gui-tep)
+Nút phụ: Xem đường đi  (địa chỉ https://example.com/duong-di)
+
+== Chân trang ==
+Tiệm In Mực Tím nhận tệp PDF, Word và ảnh. Bản in giữ tại quầy trong 7 ngày.
+
+== Phần Nâng cao (chỉ dùng ở bài Bảng giá và câu trích thứ hai) ==
+Mục "Bảng giá", đặt ngay sau mục "Dịch vụ"; thanh điều hướng thêm liên kết "Bảng giá" đứng giữa "Dịch vụ" và "Khách nói gì".
+Bảng hai cột: Dịch vụ | Giá
+In đen trắng A4, một mặt | 500 đồng
+In màu A4, một mặt | 3.000 đồng
+Đóng gáy lò xo | 10.000 đồng
+Ép plastic thẻ sinh viên | 5.000 đồng
+Câu trích thứ hai (mục "Khách nói gì", sau câu trích thứ nhất):
+Quầy có sẵn máy tính để sửa lỗi chính tả phút chót, chị chủ tiệm còn nhắc mình đổi khổ giấy trước khi in.
+Người nói: Đinh Gia Hân, sinh viên năm nhất ngành Kế toán
