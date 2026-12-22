@@ -1,0 +1,45 @@
+body {
+  font-family: 'Exo 2', Arial, sans-serif;
+  line-height: 1.5;
+  color: #22303a;
+  background-color: #f3f7f8;
+}
+
+.cover {
+  height: 100vh;
+  background-color: #0d4a5c;
+  color: #ffffff;
+}
+
+.cover h1 {
+  font-size: 2.5rem;
+}
+
+.cover-date {
+  font-weight: 700;
+  color: #ffd27a;
+}
+
+.lead {
+  width: 75%;
+  font-size: 1.125rem;
+}
+
+h2 {
+  color: #0d4a5c;
+}
+
+table {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+th {
+  text-align: left;
+  color: #0d4a5c;
+}
+
+footer {
+  font-size: 0.875rem;
+  color: #4e5d66;
+}
