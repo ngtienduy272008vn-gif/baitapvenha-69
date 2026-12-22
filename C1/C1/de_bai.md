@@ -1,44 +1,37 @@
-## C1. Một tệp CSS cho hai trang của tiệm sửa giày
+## C1. Cỡ chữ theo cài đặt cho trang tiệm kính mắt
 
 - Mức: Cơ bản (bắt buộc khi được giao)
 - Mức AI: AI-0
-- Kiến thức: ba chỗ đặt CSS, tệp CSS ngoài, thẻ `link`, xếp chồng (Lesson 01)
+- Kiến thức: đơn vị tuyệt đối `px`, đơn vị tương đối `rem`, đổi px của bản thiết kế sang rem (Lesson 01)
 
-**Bối cảnh.** Tiệm sửa giày Đế Bền có hai trang: bảng giá và liên hệ. Bạn Vy, con chủ tiệm, đã thử tô màu tiêu đề: trang bảng giá dùng thẻ `style`, trang liên hệ ghi thẳng `style="..."` trên tiêu đề. Chủ tiệm muốn đổi màu tiêu đề một lần là cả hai trang đổi theo, không phải sửa từng trang.
+**Bối cảnh.** Tiệm kính Tròng Trong bán kính đọc sách, khách phần lớn đã ngoài sáu mươi. Nhiều bác đặt Chrome ở Cỡ chữ: Lớn, nhưng trang của tiệm vẫn nhỏ như cũ vì tệp CSS ghi mọi cỡ chữ bằng `px`. Chủ tiệm muốn chữ lớn theo cài đặt của khách, còn ở cỡ Trung bình trang giữ đúng như bản thiết kế.
 
 **Giao diện mẫu.** Trang hoàn thành phải trông như ảnh dưới đây (thanh trên cùng của ảnh là tên tab). Ảnh để đối chiếu; yêu cầu chấm vẫn theo đề.
 
-Trang `index.html` ở điện thoại (390 px):
+Ở điện thoại (390 px):
 
-![Giao diện mẫu C1, index.html, 390 px](mau/mau_390.png)
+![Giao diện mẫu C1, 390 px](mau/mau_390.png)
 
-Trang `index.html` ở máy tính (1280 px):
+Ở máy tính (1280 px):
 
-![Giao diện mẫu C1, index.html, 1280 px](mau/mau_1280.png)
-
-Trang `lien-he.html` ở điện thoại (390 px):
-
-![Giao diện mẫu C1, lien-he.html, 390 px](mau/mau_lien_he_390.png)
-
-Trang `lien-he.html` ở máy tính (1280 px):
-
-![Giao diện mẫu C1, lien-he.html, 1280 px](mau/mau_lien_he_1280.png)
+![Giao diện mẫu C1, 1280 px](mau/mau_1280.png)
 
 **Yêu cầu.**
 
-- Tạo tệp `css/style.css` và nối vào cả hai trang. Hai trang không còn CSS trong trang và CSS nội tuyến.
-- Tiêu đề trang (`h1`) màu `#8a3b12`; tiêu đề mục (`h2`) màu `#5c4033`. Giữ nguyên nội dung hai trang.
+- Đổi sáu khai báo `font-size` trong `css/style.css` sang `rem` (px của bản thiết kế chia 16). Không đổi khai báo nào khác, không thêm quy tắc.
+- Không đặt cỡ chữ cho thẻ `html`; chiều cao dòng của thân trang giữ số không đơn vị.
 
 Tệp phát: `C1.zip` (link sẽ gắn trên LMS).
 
-**Đầu vào.** Thư mục `starter/` gồm `index.html`, `lien-he.html`.
+**Đầu vào.** `starter/index.html`, `starter/css/style.css`.
 
-**Đầu ra.** Thư mục `starter/` có thêm `css/style.css`. Đo ở ngăn Computed (F12) trên cả hai trang:
+**Đầu ra.** Tệp `css/style.css` đã sửa. Đo ở ngăn Computed (kiểu tính toán) với hai mức Cỡ chữ của Chrome (Cài đặt, Giao diện, Cỡ chữ):
 
-| Phần tử | Kiểu tính toán |
-|---|---|
-| `h1` | `color: rgb(138, 59, 18)` |
-| `h2` | `color: rgb(92, 64, 51)` |
-| Sửa màu `h1` trong tệp thành `#5c4033`, tải lại hai trang | Cả hai `h1` thành `rgb(92, 64, 51)` (thử xong trả lại màu cũ) |
+| Phần tử | Cỡ Trung bình | Cỡ Lớn |
+|---|---|---|
+| Đoạn văn đầu `main` | `font-size: 18px`, `line-height: 27px` | `font-size: 22.5px`, `line-height: 33.75px` |
+| Tiêu đề trang `h1` | `32px` | `40px` |
+| Giá "180.000 đồng" | `20px` | `25px` |
+| Dòng chân trang | `14px` | `17.5px` |
 
-**Tự kiểm.** Trong thư mục `C1`, chạy `python kiem_tra.py` (macOS, Linux: `python3 kiem_tra.py`).
+**Tự kiểm.** Trong thư mục `C1`, chạy `python kiem_tra.py`.
