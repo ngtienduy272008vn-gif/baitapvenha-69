@@ -8,14 +8,11 @@ border, border-left, border-radius ở dạng đơn giản), ten_tep_du_an, ten_
 (quy tắc nào thắng theo độ ưu tiên, thứ tự viết, kế thừa: tính trên mã đã viết), tuong_phan_quy_tac; ở mức mô-đun:
 kiem_gia_tri_s06, pham_vi_gia_tri_s06, do_uu_tien, khop_phan_tu và ba lớp giá trị mong đợi Dem, Vien, BoGoc.
 
-Session 08 (buổi thực hành: trang có cấu trúc Box Model) thêm ở cuối tệp, không đổi hành vi hàm cũ: gia_tri_hop_le_s08, pham_vi_s08,
-kiem_tep_css_s08 (phạm vi tới Session 07: mô hình hộp, định vị, đơn vị tương đối; cộng box-shadow), css_reset, dinh_vi_hop_le,
-diem_tua, be_rong_ngoai, co_chu_rem, gia_tri_thang_s08, gia_tri_canh, kieu_thang_s08; ở mức mô-đun: kiem_gia_tri_s08,
-pham_vi_gia_tri_s08 và ba lớp giá trị mong đợi BonPhia, DoDai, Bong.
-
-Session 07 (ngân hàng bài tập về nhà, làm sau khối Session 08) thêm ở cuối tệp, không đổi hành vi hàm cũ: pham_vi_s07,
-kiem_tep_css_s07 (phạm vi tới Session 07, không có box-shadow), border_box_dau_tep, be_rong_co_dinh, absolute_dan_trang,
-don_vi_khai_bao, canh_hop; lớp giá trị mong đợi DungDonVi.
+Session 10 (buổi thực hành: bố cục Flexbox) thêm ở cuối tệp, không đổi hành vi hàm cũ: gia_tri_hop_le_s10, pham_vi_s10,
+kiem_tep_css_s10 (phạm vi tới Session 09: mô hình hộp, định vị, đơn vị tương đối, box-shadow, Flexbox), gia_tri_thang_s10,
+gia_tri_flex_s10, gia_tri_gap_s10, kieu_thang_s10, hop_linh_hoat (display: flex đúng phần tử cha, thuộc tính của hộp, số con
+trực tiếp), phan_tu_co_gian (hệ số giãn, kích thước cơ sở), khong_dat_thuoc_tinh; ở mức mô-đun: kiem_gia_tri_s10,
+pham_vi_gia_tri_s10, px_s10.
 
 Chỉ dùng thư viện chuẩn của Python (từ bản 3.10). Sinh viên chạy kiem_tra.py của từng bài:  python kiem_tra.py
 
@@ -1729,46 +1726,64 @@ class BoGoc:
 
 
 # ======================================================================
-# Bổ sung ở Session 08 (buổi thực hành "Xây dựng trang web HTML + CSS có cấu trúc Box Model"). Không đổi hành vi các hàm phía trên:
-# mọi hàm mới có tên riêng (đuôi _s08 hoặc tên mới) và được gắn thêm vào BaiKiemCss ở cuối tệp.
-# - Phạm vi CSS tới Session 07: mô hình hộp đầy đủ (margin, padding 1-4 giá trị, border các cạnh, border-width/style/color,
-#   border-radius, width, height, box-sizing), định vị (position, top, right, bottom, left, z-index), đơn vị px, rem, em, %, vw, vh;
-#   cộng box-shadow một bóng (kiến thức bổ sung của buổi thực hành Session 08).
-# - css_reset: quy tắc * { box-sizing: border-box; margin: 0; padding: 0; } ở đầu tệp.
-# - dinh_vi_hop_le: sticky, fixed, absolute có tọa độ; z-index đi kèm position; phần tử absolute có điểm tựa.
-# - diem_tua: điểm tựa (tổ tiên gần nhất có position khác static) của phần tử là đúng phần tử đề yêu cầu.
-# - be_rong_ngoai: ước lượng bề rộng hộp tính đến viền (width, đệm, viền, box-sizing) và so với vùng chứa ở 390 px.
-# - co_chu_rem: cỡ chữ ghi bằng rem (quy ước từ Session 07).
-# - gia_tri_thang_s08, kieu_thang_s08, gia_tri_canh: như bản Session 06 nhưng bỏ qua khai báo không hợp lệ của các thuộc tính mới,
-#   lấy khai báo viết sau khi một quy tắc khai báo cùng thuộc tính hai lần, và tính được từng cạnh của padding, margin, viền.
-# - Lớp giá trị mong đợi: BonPhia (margin, padding mọi đơn vị, auto), DoDai (một độ dài), Bong (box-shadow).
+# Bổ sung ở Session 10 (buổi thực hành "Xây dựng trang web có bố cục Flexbox"). Không đổi hành vi các hàm phía trên:
+# mọi hàm mới có tên riêng (đuôi _s10) hoặc tên mới, được gắn thêm vào BaiKiemCss ở cuối tệp.
+# - Phạm vi CSS tới Session 09: Session 05; mô hình hộp, định vị, đơn vị px, rem, em, %, vw, vh (Session 07); box-shadow một
+#   bóng (bổ sung của buổi thực hành Session 08); Flexbox (Session 09): display: flex, flex-direction, flex-wrap, flex-flow, gap,
+#   row-gap, column-gap, justify-content, align-items, align-content, flex-grow, flex-shrink, flex-basis, flex; list-style.
+#   Cấm: float, clear, Grid, media query (Session 11), inline-block để xếp hàng, !important, bộ chọn id.
+# - Quy tắc thắng tính cả cách viết gọn: flex (grow, shrink, basis) và gap (row-gap, column-gap).
+# - hop_linh_hoat: display: flex thắng ở ĐÚNG phần tử cha, cùng các thuộc tính của hộp, số con trực tiếp; báo khi display: flex
+#   đặt nhầm cho con hay cho tổ tiên. phan_tu_co_gian: hệ số giãn và kích thước cơ sở thắng của phần tử con.
+#   khong_dat_thuoc_tinh: phần tử không bị quy tắc nào đặt thuộc tính cấm (bề rộng cố định, lề thay cho gap...).
 # ======================================================================
-THUOC_TINH_HOP_S08 = {"margin", "margin-top", "margin-right", "margin-bottom", "margin-left", "padding", "padding-top",
+THUOC_TINH_HOP_S10 = {"margin", "margin-top", "margin-right", "margin-bottom", "margin-left", "padding", "padding-top",
                       "padding-right", "padding-bottom", "padding-left", "border", "border-top", "border-right", "border-bottom",
                       "border-left", "border-width", "border-style", "border-color", "border-radius", "width", "height",
                       "box-sizing", "position", "top", "right", "bottom", "left", "z-index"}
-THUOC_TINH_BO_SUNG_S08 = {"box-shadow"}
-THUOC_TINH_DA_HOC_S08 = set(THUOC_TINH_DA_HOC_S05) | THUOC_TINH_HOP_S08 | THUOC_TINH_BO_SUNG_S08
-DON_VI_S08 = ("px", "rem", "em", "%", "vw", "vh")
-VI_TRI_S08 = ("static", "relative", "absolute", "fixed", "sticky")
-TOA_DO_S08 = ("top", "right", "bottom", "left")
-Z_INDEX_TOI_DA = 100
-# thuộc tính có thật nhưng chưa học tới Session 08: gợi ý buổi học hoặc lý do cấm
-GOI_Y_CHUA_HOC_S08 = {
-    "display": "Flexbox học ở Session 09", "flex": "Flexbox học ở Session 09", "flex-direction": "Flexbox học ở Session 09",
-    "flex-wrap": "Flexbox học ở Session 09", "justify-content": "Flexbox học ở Session 09", "align-items": "Flexbox học ở Session 09",
-    "align-content": "Flexbox học ở Session 09", "gap": "Flexbox học ở Session 09", "order": "Flexbox học ở Session 09",
-    "float": "môn không dùng float để dàn trang", "clear": "môn không dùng float để dàn trang",
+THUOC_TINH_FLEX_S10 = {"display", "flex-direction", "flex-wrap", "flex-flow", "gap", "row-gap", "column-gap", "justify-content",
+                       "align-items", "align-content", "flex", "flex-grow", "flex-shrink", "flex-basis"}
+THUOC_TINH_KHAC_S10 = {"list-style", "box-shadow"}
+THUOC_TINH_DA_HOC_S10 = set(THUOC_TINH_DA_HOC_S05) | THUOC_TINH_HOP_S10 | THUOC_TINH_FLEX_S10 | THUOC_TINH_KHAC_S10
+DON_VI_S10 = ("px", "rem", "em", "%", "vw", "vh")
+DON_VI_CSS_S10 = ("px", "rem", "em", "%", "vw", "vh", "vmin", "vmax", "pt", "pc", "cm", "mm", "in", "ex", "ch", "fr")
+GOI_Y_CHUA_HOC_S10 = {
+    "float": "môn không dùng float để dàn trang; xếp hàng bằng Flexbox (Session 09)",
+    "clear": "môn không dùng float để dàn trang; xếp hàng bằng Flexbox (Session 09)",
     "grid": "môn không dạy CSS Grid", "grid-template-columns": "môn không dạy CSS Grid", "grid-template-rows": "môn không dạy CSS Grid",
-    "min-width": "chưa học", "max-width": "bài đọc Box Model chỉ giới thiệu, bài tập buổi này chưa dùng", "min-height": "chưa học",
-    "max-height": "chưa học", "overflow": "chưa học", "list-style": "chưa học", "list-style-type": "chưa học",
+    "grid-template-areas": "môn không dạy CSS Grid", "grid-column": "môn không dạy CSS Grid", "grid-row": "môn không dạy CSS Grid",
+    "grid-area": "môn không dạy CSS Grid", "grid-gap": "môn không dạy CSS Grid", "grid-auto-flow": "môn không dạy CSS Grid",
+    "order": "chưa học (Session 09 chỉ nhắc ở phần tự học thêm)", "align-self": "chưa học (Session 09 chỉ nhắc ở phần tự học thêm)",
+    "min-width": "chưa học", "max-width": "chưa học", "min-height": "chưa học", "max-height": "chưa học",
+    "overflow": "chưa học; trang không cuộn ngang nhờ bố cục co giãn, không nhờ cắt bớt nội dung",
+    "overflow-x": "chưa học; trang không cuộn ngang nhờ bố cục co giãn, không nhờ cắt bớt nội dung",
+    "overflow-y": "chưa học", "object-fit": "chưa học", "vertical-align": "chưa học",
+    "list-style-type": "chưa học (Session 09 dùng list-style: none)",
 }
-DON_VI_CSS = ("px", "rem", "em", "%", "vw", "vh", "vmin", "vmax", "pt", "pc", "cm", "mm", "in", "ex", "ch")
-DO_DAY_SO = {"thin": "1px", "medium": "3px", "thick": "5px"}
+GIA_TRI_TU_KHOA_S10 = {
+    "display": ("block", "inline", "inline-block", "flex", "inline-flex", "grid", "inline-grid", "none", "table", "table-row",
+                "table-cell", "contents", "list-item", "flow-root"),
+    "flex-direction": ("row", "row-reverse", "column", "column-reverse"),
+    "flex-wrap": ("nowrap", "wrap", "wrap-reverse"),
+    "justify-content": ("flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly", "start", "end",
+                        "left", "right", "normal", "stretch"),
+    "align-items": ("stretch", "flex-start", "flex-end", "center", "baseline", "start", "end", "normal", "self-start", "self-end"),
+    "align-content": ("stretch", "flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly", "start",
+                      "end", "normal", "baseline"),
+    "box-sizing": ("content-box", "border-box"),
+    "position": ("static", "relative", "absolute", "fixed", "sticky"),
+}
+GIA_TRI_DA_HOC_S10 = {
+    "display": ("block", "inline", "flex"),
+    "justify-content": ("flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly"),
+    "align-items": ("stretch", "flex-start", "flex-end", "center", "baseline"),
+    "align-content": ("stretch", "flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly"),
+}
+Z_INDEX_TOI_DA_S10 = 100
 
 
-def _do_dai_s08(x):
-    """'1.5rem' -> (1.5, 'rem'); '0' -> (0.0, 'px'); '-8px' -> (-8.0, 'px'); khác -> None."""
+def _do_dai_s10(x):
+    """'1.5rem' -> (1.5, 'rem'); '0' -> (0.0, 'px'); '24px' -> (24.0, 'px'); khác -> None (kể cả số không đơn vị khác 0)."""
     x = x.strip().lower()
     m = re.fullmatch(r"(-?[0-9]*\.?[0-9]+)([a-z%]*)", x)
     if not m:
@@ -1779,108 +1794,144 @@ def _do_dai_s08(x):
     return so, dv
 
 
-def _chuan_do_dai(x):
-    """Dạng so sánh của một độ dài: px và rem (1rem = 16px, cỡ chữ mặc định) quy về px; 0 không cần đơn vị; auto giữ nguyên."""
-    x = x.strip().lower()
-    if x == "auto":
-        return ("auto", 0.0)
-    d = _do_dai_s08(x)
+def px_s10(x):
+    """Đổi một độ dài sang px để so: px giữ nguyên, rem nhân 16 (cỡ chữ mặc định), 0 là 0; khác (%, em, auto...) -> None."""
+    d = _do_dai_s10(str(x))
     if d is None:
         return None
     so, dv = d
     if so == 0:
-        return ("px", 0.0)
+        return 0.0
+    if dv == "px":
+        return so
     if dv == "rem":
-        return ("px", round(so * 16, 4))
-    return (dv, so)
+        return so * 16
+    return None
 
 
-def _bon_phia_s08(g):
-    """1 đến 4 giá trị (trên, phải, dưới, trái) như padding, margin; mỗi phần đã chuẩn hóa; None nếu không đọc được."""
-    p = [_chuan_do_dai(x) for x in g.split()]
-    if not p or None in p or len(p) > 4:
+def _la_so_khong_don_vi(p):
+    return re.fullmatch(r"-?[0-9]*\.?[0-9]+", p) is not None
+
+
+def _mot_do_dai_s10(tt, p, am=True, tu_khoa=()):
+    """Lỗi của một phần độ dài (trình duyệt bỏ cả khai báo), hoặc None."""
+    if p in tu_khoa:
         return None
-    p = p + [None] * (4 - len(p))
-    tren, phai, duoi, trai = p
-    phai = tren if phai is None else phai
-    duoi = tren if duoi is None else duoi
-    trai = phai if trai is None else trai
-    return (tren, phai, duoi, trai)
+    if _la_so_khong_don_vi(p) and float(p) != 0:
+        return f"\"{p}\" thiếu đơn vị (viết {p}px hoặc {p}rem); trình duyệt bỏ qua cả khai báo"
+    d = _do_dai_s10(p)
+    if d is None:
+        return f"\"{p}\" không phải số đo hợp lệ; trình duyệt bỏ qua cả khai báo"
+    if d[1] not in DON_VI_CSS_S10:
+        return f"\"{p}\": đơn vị {d[1]} không có trong CSS; trình duyệt bỏ qua cả khai báo"
+    if not am and d[0] < 0:
+        return f"\"{p}\" là giá trị âm; {tt} không nhận giá trị âm, trình duyệt bỏ qua cả khai báo"
+    return None
 
 
-def _doc_bong(g):
-    """box-shadow một bóng: (inset, [độ dài đã chuẩn hóa], màu) hoặc None. 'none' -> ('none',)."""
+def _doc_flex(g):
+    """Giá trị của flex viết gọn -> (grow, shrink, basis) dạng chuỗi, hoặc None nếu viết sai (trình duyệt bỏ cả khai báo).
+    Một số: hệ số giãn, cơ sở 0%; hai số: giãn, co, cơ sở 0%; một độ dài: giãn 1, co 1; ba phần: giãn, co, cơ sở."""
     g = g.strip().lower()
     if g == "none":
-        return ("none",)
-    phan = [p for p in tach_cap_dau(g, " ") if p]
-    inset = "inset" in phan
-    phan = [p for p in phan if p != "inset"]
-    mau = [p for p in phan if doc_mau(p)]
-    dai = [p for p in phan if p not in mau]
-    if len(mau) > 1 or not 2 <= len(dai) <= 4 or any(_chuan_do_dai(p) is None or p == "auto" for p in dai):
+        return ("0", "0", "auto")
+    if g == "auto":
+        return ("1", "1", "auto")
+    if g == "initial":
+        return ("0", "1", "auto")
+    phan = g.split()
+    if not 1 <= len(phan) <= 3:
         return None
-    return (inset, [_chuan_do_dai(p) for p in dai] + [("px", 0.0)] * (4 - len(dai)), doc_mau(mau[0]) if mau else None)
+    if len(phan) == 3 and all(_la_so_khong_don_vi(p) for p in phan) and float(phan[2]) == 0:
+        phan = phan[:2] + ["0px"]   # số 0 không đơn vị đứng sau hai hệ số là kích thước cơ sở
+    so = [p for p in phan if _la_so_khong_don_vi(p)]
+    co_so = [p for p in phan if not _la_so_khong_don_vi(p)]
+    if len(co_so) > 1 or len(so) > 2:
+        return None
+    b = None
+    if co_so:
+        b = co_so[0]
+        if b not in ("auto", "content") and (_do_dai_s10(b) is None or _do_dai_s10(b)[0] < 0 or b.endswith("fr")):
+            return None
+        if len(phan) == 3 and phan[1] == b:
+            return None   # kích thước cơ sở đứng đầu hoặc cuối, không chen giữa hai hệ số
+    if any(float(x) < 0 for x in so):
+        return None
+    if not so:
+        return ("1", "1", b)
+    if len(so) == 1:
+        return (so[0], "1", b if b is not None else "0%")
+    return (so[0], so[1], b if b is not None else "0%")
 
 
-def kiem_gia_tri_s08(thuoc_tinh, gia_tri):
-    """Lỗi làm trình duyệt bỏ cả khai báo (hoặc không vẽ gì) với các thuộc tính hộp và định vị của Session 07, 08; None nếu không có.
-    Thuộc tính khác: None (đã có kiem_gia_tri, kiem_gia_tri_s06)."""
+def kiem_gia_tri_s10(thuoc_tinh, gia_tri):
+    """Lỗi làm trình duyệt bỏ cả khai báo (hoặc không vẽ gì) với các thuộc tính hộp, định vị, Flexbox; None nếu không có.
+    Thuộc tính khác: None (đã có kiem_gia_tri)."""
     g = gia_tri.strip().lower()
     tt = thuoc_tinh
     if not g or g in TU_KHOA_CHUNG:
         return None
-    if tt in THUOC_TINH_BO_SUNG_S06:
-        return kiem_gia_tri_s06(tt, g)
-    if tt in ("border-top", "border-right", "border-bottom"):
-        return kiem_gia_tri_s06("border", g)
-
-    def mot_do_dai(p, am=True, tu_dong=True):
-        if tu_dong and p == "auto":
-            return None
-        if re.fullmatch(r"-?[0-9]*\.?[0-9]+", p) and float(p) != 0:
-            return f"\"{p}\" thiếu đơn vị (viết {p}px hoặc {p}rem); trình duyệt bỏ qua cả khai báo"
-        d = _do_dai_s08(p)
-        if d is None:
-            return f"\"{p}\" không phải số đo hợp lệ; trình duyệt bỏ qua cả khai báo"
-        if d[1] not in DON_VI_CSS:
-            return f"\"{p}\": đơn vị {d[1]} không có trong CSS; trình duyệt bỏ qua cả khai báo"
-        if not am and d[0] < 0:
-            return f"\"{p}\" là giá trị âm; {tt} không nhận giá trị âm, trình duyệt bỏ qua cả khai báo"
-        return None
-
-    if tt == "margin" or tt.startswith("margin-") or tt.startswith("padding-"):
+    if tt in GIA_TRI_TU_KHOA_S10:
+        hop = GIA_TRI_TU_KHOA_S10[tt]
+        return None if g in hop else f"\"{gia_tri}\" không phải giá trị của {tt}; trình duyệt bỏ qua cả khai báo"
+    if tt in ("margin", "padding") or tt.startswith("margin-") or tt.startswith("padding-"):
         phan = g.split()
-        if (tt != "margin" and len(phan) != 1) or not 1 <= len(phan) <= 4:
-            return f"{tt} nhận " + ("đúng một giá trị" if tt != "margin" else "1 đến 4 giá trị") + "; trình duyệt bỏ qua cả khai báo"
+        rieng = tt not in ("margin", "padding")
+        if (rieng and len(phan) != 1) or not 1 <= len(phan) <= 4:
+            return f"{tt} nhận " + ("đúng một giá trị" if rieng else "1 đến 4 giá trị") + "; trình duyệt bỏ qua cả khai báo"
+        la_le = tt.startswith("margin")
         for p in phan:
-            loi = mot_do_dai(p, am=tt.startswith("margin"), tu_dong=tt.startswith("margin"))
+            loi = _mot_do_dai_s10(tt, p, am=la_le, tu_khoa=("auto",) if la_le else ())
             if loi:
                 return loi
         return None
     if tt in ("width", "height"):
         if len(g.split()) != 1:
             return f"{tt} nhận một giá trị; trình duyệt bỏ qua cả khai báo"
-        return mot_do_dai(g, am=False)
-    if tt in TOA_DO_S08:
+        return _mot_do_dai_s10(tt, g, am=False, tu_khoa=("auto",))
+    if tt in ("top", "right", "bottom", "left"):
         if len(g.split()) != 1:
             return f"{tt} nhận một giá trị; trình duyệt bỏ qua cả khai báo"
-        return mot_do_dai(g)
-    if tt == "position":
-        return None if g in VI_TRI_S08 else f"\"{gia_tri}\" không phải giá trị của position ({', '.join(VI_TRI_S08)}); trình duyệt bỏ qua cả khai báo"
+        return _mot_do_dai_s10(tt, g, tu_khoa=("auto",))
     if tt == "z-index":
         return None if g == "auto" or re.fullmatch(r"-?[0-9]+", g) else f"\"{gia_tri}\": z-index nhận số nguyên; trình duyệt bỏ qua cả khai báo"
-    if tt == "box-sizing":
-        return None if g in ("content-box", "border-box") else f"\"{gia_tri}\": box-sizing nhận content-box hoặc border-box; trình duyệt bỏ qua cả khai báo"
+    if tt in ("border", "border-top", "border-right", "border-bottom", "border-left"):
+        phan = [p for p in tach_cap_dau(g, " ") if p]
+        do_day = [p for p in phan if p in DO_DAY_TU_KHOA or _do_dai_s10(p) is not None]
+        kieu = [p for p in phan if p in KIEU_NET]
+        mau = [p for p in phan if doc_mau(p) or p in ("currentcolor", "transparent")]
+        la = [p for p in phan if p not in do_day and p not in kieu and p not in mau]
+        if la:
+            p = la[0]
+            if _la_so_khong_don_vi(p):
+                return f"\"{p}\" thiếu đơn vị (viết {p}px); trình duyệt bỏ qua cả khai báo"
+            if re.fullmatch(r"#[0-9a-z]*|[0-9a-f]{3}|[0-9a-f]{6}", p):
+                return f"{kiem_gia_tri('color', p)}; trình duyệt bỏ qua cả khai báo"
+            return f"\"{p}\" không phải độ dày, kiểu nét hay màu; trình duyệt bỏ qua cả khai báo"
+        if len(do_day) > 1 or len(kieu) > 1 or len(mau) > 1:
+            return "mỗi phần (độ dày, kiểu nét, màu) chỉ ghi một lần; trình duyệt bỏ qua cả khai báo"
+        if any(p.startswith("-") for p in do_day):
+            return "độ dày viền âm; trình duyệt bỏ qua cả khai báo"
+        if not kieu or kieu[0] in ("none", "hidden"):
+            return "thiếu kiểu nét (solid): khai báo hợp lệ nhưng không có kiểu nét thì trình duyệt không vẽ viền"
+        return None
+    if tt == "border-radius":
+        phan = g.replace("/", " ").split()
+        if not 1 <= len(phan) <= 8:
+            return "border-radius nhận 1 đến 4 giá trị; trình duyệt bỏ qua cả khai báo"
+        for p in phan:
+            loi = _mot_do_dai_s10(tt, p, am=False)
+            if loi:
+                return loi
+        return None
     if tt == "border-width":
         phan = g.split()
         if not 1 <= len(phan) <= 4:
             return "border-width nhận 1 đến 4 giá trị; trình duyệt bỏ qua cả khai báo"
         for p in phan:
-            if p not in DO_DAY_TU_KHOA:
-                loi = mot_do_dai(p, am=False, tu_dong=False)
-                if loi:
-                    return loi
+            loi = _mot_do_dai_s10(tt, p, am=False, tu_khoa=DO_DAY_TU_KHOA)
+            if loi:
+                return loi
         return None
     if tt == "border-style":
         phan = g.split()
@@ -1889,126 +1940,319 @@ def kiem_gia_tri_s08(thuoc_tinh, gia_tri):
         return f"\"{gia_tri}\" không phải kiểu nét ({', '.join(KIEU_NET)}); trình duyệt bỏ qua cả khai báo"
     if tt == "border-color":
         phan = [p for p in tach_cap_dau(g, " ") if p]
-        sai = [p for p in phan if not doc_mau(p) and p != "currentcolor"]
+        sai = [p for p in phan if not doc_mau(p) and p not in ("currentcolor", "transparent")]
         return f"{kiem_gia_tri('color', sai[0])}; trình duyệt bỏ qua cả khai báo" if sai else None
+    if tt == "flex-flow":
+        phan = g.split()
+        huong = [p for p in phan if p in GIA_TRI_TU_KHOA_S10["flex-direction"]]
+        dong = [p for p in phan if p in GIA_TRI_TU_KHOA_S10["flex-wrap"]]
+        if 1 <= len(phan) <= 2 and len(huong) <= 1 and len(dong) <= 1 and len(huong) + len(dong) == len(phan):
+            return None
+        return f"\"{gia_tri}\": flex-flow ghi hướng và cách xuống dòng (ví dụ row wrap); trình duyệt bỏ qua cả khai báo"
+    if tt in ("gap", "row-gap", "column-gap"):
+        phan = g.split()
+        if not 1 <= len(phan) <= (2 if tt == "gap" else 1):
+            return f"{tt} nhận " + ("một hoặc hai giá trị" if tt == "gap" else "một giá trị") + "; trình duyệt bỏ qua cả khai báo"
+        for p in phan:
+            loi = _mot_do_dai_s10(tt, p, am=False, tu_khoa=("normal",))
+            if loi:
+                return loi
+        return None
+    if tt in ("flex-grow", "flex-shrink"):
+        if _la_so_khong_don_vi(g) and float(g) >= 0:
+            return None
+        return f"\"{gia_tri}\": {tt} nhận một số không âm, không đơn vị (ví dụ 1); trình duyệt bỏ qua cả khai báo"
+    if tt == "flex-basis":
+        if len(g.split()) != 1:
+            return "flex-basis nhận một giá trị; trình duyệt bỏ qua cả khai báo"
+        return _mot_do_dai_s10(tt, g, am=False, tu_khoa=("auto", "content"))
+    if tt == "flex":
+        if _doc_flex(g) is not None:
+            return None
+        phan = g.split()
+        if len(phan) == 3 and _la_so_khong_don_vi(phan[2]) and float(phan[2]) != 0:
+            return (f"\"{gia_tri}\": số cuối của flex là kích thước cơ sở, cần đơn vị (viết {phan[2]}px); "
+                    "trình duyệt bỏ qua cả khai báo")
+        return f"\"{gia_tri}\": flex viết hệ số giãn, hệ số co, kích thước cơ sở (ví dụ 1 1 240px); trình duyệt bỏ qua cả khai báo"
     if tt == "box-shadow":
+        if g == "none":
+            return None
         for bong in tach_cap_dau(g, ","):
-            phan = [p for p in tach_cap_dau(bong.strip(), " ") if p]
-            for p in phan:
-                if re.fullmatch(r"-?[0-9]*\.?[0-9]+", p) and float(p) != 0:
+            for p in [x for x in tach_cap_dau(bong.strip(), " ") if x]:
+                if _la_so_khong_don_vi(p) and float(p) != 0:
                     return f"\"{p}\" thiếu đơn vị (viết {p}px); trình duyệt bỏ qua cả khai báo"
-            if _doc_bong(bong) is None:
-                return "box-shadow viết: độ lệch ngang, độ lệch dọc, độ nhòe, (độ loang), màu; trình duyệt bỏ qua cả khai báo"
         return None
     return None
 
 
-def pham_vi_gia_tri_s08(thuoc_tinh, gia_tri):
-    """Phạm vi tới Session 08 của các thuộc tính hộp, định vị, bóng đổ (không tính lỗi giá trị): None nếu trong phạm vi."""
+def pham_vi_gia_tri_s10(thuoc_tinh, gia_tri):
+    """Phạm vi tới Session 09 của các thuộc tính hộp, định vị, Flexbox (không tính lỗi giá trị): None nếu trong phạm vi."""
     g = gia_tri.strip().lower()
     tt = thuoc_tinh
-    if not g or g in TU_KHOA_CHUNG or kiem_gia_tri_s08(tt, g) or kiem_gia_tri(tt, g):
+    if not g or g in TU_KHOA_CHUNG or kiem_gia_tri(tt, g) or kiem_gia_tri_s10(tt, g):
         return None
-    if tt in ("border", "border-top", "border-right", "border-bottom", "border-left"):
-        phan = [p for p in tach_cap_dau(g, " ") if p]
-        do_day = [p for p in phan if _do_dai_s08(p)]
-        if do_day and _do_dai_s08(do_day[0])[1] != "px":
-            return f"{tt}: {gia_tri}: độ dày viền ghi bằng px."
-        return None
-    if tt == "z-index":
-        if g != "auto" and abs(int(g)) > Z_INDEX_TOI_DA:
-            return (f"z-index: {gia_tri} rất lớn; số to không thắng được khi phần tử nằm trong ngữ cảnh xếp chồng khác (Session 07). "
-                    f"Dùng số nhỏ (tới {Z_INDEX_TOI_DA}) đặt ở đúng phần tử cần nằm trên.")
-        return None
-    if tt == "box-shadow":
-        if len(tach_cap_dau(g, ",")) > 1:
-            return "box-shadow: buổi này dùng một bóng đổ (không ghép nhiều bóng bằng dấu phẩy)."
-        b = _doc_bong(g)
-        if b and b[0] is True:
-            return "box-shadow: buổi này dùng bóng đổ ra ngoài, không dùng inset."
-        return None
-    if tt in THUOC_TINH_HOP_S08:
-        for p in g.replace("/", " ").split():
-            if p == "auto" or p in DO_DAY_TU_KHOA or p in KIEU_NET or doc_mau(p):
+    if tt == "display" and g not in GIA_TRI_DA_HOC_S10["display"]:
+        if g in ("grid", "inline-grid"):
+            return f"display: {gia_tri}: môn không dạy CSS Grid; xếp hàng bằng Flexbox."
+        if g == "inline-block":
+            return "display: inline-block: môn không dùng inline-block để xếp hàng (Session 09 chỉ nhắc tên); dùng display: flex ở phần tử cha."
+        if g.startswith("table"):
+            return f"display: {gia_tri}: không dùng kiểu bảng để dàn trang."
+        return f"display: {gia_tri}: chưa học (đã học: block, inline, flex)."
+    if tt in ("justify-content", "align-items", "align-content") and g not in GIA_TRI_DA_HOC_S10[tt]:
+        return f"{tt}: {gia_tri}: giá trị chưa học (đã học: {', '.join(GIA_TRI_DA_HOC_S10[tt])})."
+    if tt == "z-index" and g != "auto" and abs(int(g)) > Z_INDEX_TOI_DA_S10:
+        return (f"z-index: {gia_tri} rất lớn; số to không thắng được khi phần tử nằm trong ngữ cảnh xếp chồng khác (Session 07). "
+                f"Dùng số nhỏ (tới {Z_INDEX_TOI_DA_S10}).")
+    if tt == "box-shadow" and len(tach_cap_dau(g, ",")) > 1:
+        return "box-shadow: dùng một bóng đổ (không ghép nhiều bóng bằng dấu phẩy)."
+    if tt == "box-shadow" and "inset" in g.split():
+        return "box-shadow: dùng bóng đổ ra ngoài, không dùng inset."
+    if tt in THUOC_TINH_HOP_S10 or tt in ("gap", "row-gap", "column-gap", "flex-basis", "flex", "box-shadow"):
+        for p in g.replace("/", " ").replace(",", " ").split():
+            if p in ("auto", "content", "normal", "none") or p in DO_DAY_TU_KHOA or p in KIEU_NET or doc_mau(p) or _la_so_khong_don_vi(p):
                 continue
-            d = _do_dai_s08(p)
-            if d and d[1] not in DON_VI_S08:
-                return f"{tt}: {gia_tri}: đơn vị {d[1]} chưa học (đã học: {', '.join(DON_VI_S08)})."
-            if d and d[0] < 0 and (tt == "margin" or tt.startswith("margin-")):
-                return f"{tt}: {gia_tri}: lề âm chưa học ở môn này."
+            d = _do_dai_s10(p)
+            if d and d[1] not in DON_VI_S10:
+                return f"{tt}: {gia_tri}: đơn vị {d[1]} chưa học (đã học: {', '.join(DON_VI_S10)})."
+            if d and d[0] < 0 and tt.startswith("margin"):
+                return f"{tt}: {gia_tri}: lề âm không dùng ở môn này (khoảng cách giữa các phần tử đặt bằng gap ở hộp cha)."
     return None
 
 
-def _uu_tien_khai_bao(x):
-    """Khóa so ứng viên: (quan trọng, độ ưu tiên, thứ tự quy tắc, thứ tự khai báo trong quy tắc)."""
-    return x[:4]
-
-
-def _cac_ung_vien_s08(bk, nut, cac_thuoc_tinh):
-    """Mọi khai báo hợp lệ của các thuộc tính trong `cac_thuoc_tinh` nhắm tới phần tử `nut`:
-    [(quan trọng, độ ưu tiên, thứ tự quy tắc, thứ tự khai báo, khai báo, quy tắc, bộ chọn)]."""
+def _cac_ung_vien_s10(bk, nut, cac_thuoc_tinh):
+    """Mọi khai báo hợp lệ của các thuộc tính trong `cac_thuoc_tinh` nhắm tới phần tử `nut` (tệp CSS và style nội tuyến):
+    [(quan trọng, độ ưu tiên, thứ tự quy tắc, thứ tự khai báo, khai báo, quy tắc hoặc None, bộ chọn)]."""
     ra = []
-    if bk.css is None:
-        return ra
-    for thu_tu, q in enumerate(bk.css.quy_tac):
-        if q.lenh_at:
-            continue
-        for b in q.cac_bo_chon:
-            phan = tach_bo_chon(b) if b else None
-            if not phan or not khop_phan_tu(nut, phan):
+    if bk.css is not None:
+        for thu_tu, q in enumerate(bk.css.quy_tac):
+            if q.lenh_at:
                 continue
-            for i, k in enumerate(q.khai_bao):
-                if (k.thuoc_tinh in cac_thuoc_tinh and not kiem_gia_tri(k.thuoc_tinh, k.gia_tri)
-                        and not kiem_gia_tri_s06(k.thuoc_tinh, k.gia_tri) and not kiem_gia_tri_s08(k.thuoc_tinh, k.gia_tri)):
-                    ra.append((k.quan_trong, do_uu_tien(b), thu_tu, i, k, q, b))
+            for b in q.cac_bo_chon:
+                phan = tach_bo_chon(b) if b else None
+                if not phan or not khop_phan_tu(nut, phan):
+                    continue
+                for i, k in enumerate(q.khai_bao):
+                    if k.thuoc_tinh in cac_thuoc_tinh and not kiem_gia_tri(k.thuoc_tinh, k.gia_tri) and not kiem_gia_tri_s10(k.thuoc_tinh, k.gia_tri):
+                        ra.append((k.quan_trong, do_uu_tien(b), thu_tu, i, k, q, b))
+    noi_tuyen = nut.tt.get("style")
+    if noi_tuyen:
+        for i, m in enumerate(tach_cap_dau(noi_tuyen, ";")):
+            tt, _, gt = m.partition(":")
+            tt = tt.strip().lower()
+            if tt in cac_thuoc_tinh and gt.strip():
+                qt = bool(re.search(r"!\s*important\s*$", gt, re.I))
+                gt = re.sub(r"\s*!\s*important\s*$", "", gt, flags=re.I)
+                ra.append((qt, (1, 0, 0, 0), 10 ** 6, i, KhaiBao(tt, chuan(gt), nut.dong, qt), None, "style=\"...\""))
     return ra
 
 
-def gia_tri_thang_s08(self, nut, thuoc_tinh):
-    """Như gia_tri_thang() của Session 06 nhưng bỏ qua khai báo không hợp lệ của thuộc tính hộp, định vị, bóng đổ và lấy khai báo
+def _khoa_s10(x):
+    return x[:4]
+
+
+def _nguon_s10(uv):
+    return f"{uv[6]} (dòng {uv[4].dong}, độ ưu tiên {ghi_do_uu_tien(uv[1])}{', !important' if uv[0] else ''})"
+
+
+def gia_tri_thang_s10(self, nut, thuoc_tinh):
+    """Như gia_tri_thang() của Session 06, nhưng bỏ qua khai báo không hợp lệ của thuộc tính hộp, định vị, Flexbox và lấy khai báo
     viết sau khi một quy tắc khai báo cùng thuộc tính hai lần. Trả (giá trị, mô tả nguồn, ứng viên thắng hoặc None)."""
-    uv = _cac_ung_vien_s08(self, nut, (thuoc_tinh,))
+    uv = _cac_ung_vien_s10(self, nut, (thuoc_tinh,))
     if uv:
-        tot = max(uv, key=_uu_tien_khai_bao)
-        return tot[4].gia_tri, f"{tot[6]} (dòng {tot[4].dong}, độ ưu tiên {ghi_do_uu_tien(tot[1])}{', !important' if tot[0] else ''})", tot
-    return self.gia_tri_thang(nut, thuoc_tinh)
+        tot = max(uv, key=_khoa_s10)
+        return tot[4].gia_tri, _nguon_s10(tot), tot
+    if thuoc_tinh in THUOC_TINH_UA.get(nut.ten, ()):
+        return None, f"kiểu có sẵn của trình duyệt cho <{nut.ten}>", None
+    if thuoc_tinh in THUOC_TINH_KE_THUA and nut.cha is not None and not nut.cha.ten.startswith("#"):
+        gt, nguon, uv_cha = self.gia_tri_thang_s10(nut.cha, thuoc_tinh)
+        return gt, (f"kế thừa từ <{nut.cha.ten}>: {nguon}" if gt is not None else nguon), uv_cha
+    return None, "chưa có quy tắc nào", None
 
 
-def gia_tri_canh(self, nut, goc, phia):
-    """Giá trị thắng của một cạnh (phia: top, right, bottom, left) cho goc là padding, margin hoặc border-width, tính cả cách viết
-    gọn (padding: 8px 16px) và cách viết riêng từng cạnh (padding-left). Trả (giá trị đã chuẩn hóa hoặc None, mô tả nguồn)."""
-    vi = ("top", "right", "bottom", "left").index(phia)
-    if goc == "border-width":
-        cac = ("border", f"border-{phia}", "border-width", f"border-{phia}-width")
-    else:
-        cac = (goc, f"{goc}-{phia}")
-    uv = _cac_ung_vien_s08(self, nut, cac)
-    if not uv:
-        return None, "chưa có quy tắc nào"
-    tot = max(uv, key=_uu_tien_khai_bao)
-    k = tot[4]
-    nguon = f"{tot[6]} (dòng {k.dong})"
-    g = k.gia_tri.strip().lower()
-    if k.thuoc_tinh == goc and goc != "border-width":
-        bp = _bon_phia_s08(g)
-        return (bp[vi] if bp else None), nguon
-    if k.thuoc_tinh == "border-width":
-        bp = _bon_phia_s08(" ".join(DO_DAY_SO.get(x, x) for x in g.split()))
-        return (bp[vi] if bp else None), nguon
-    if k.thuoc_tinh.startswith("border") and not k.thuoc_tinh.endswith("width"):
-        phan = [p for p in tach_cap_dau(g, " ") if p]
-        kieu = [p for p in phan if p in KIEU_NET]
-        if not kieu or kieu[0] in ("none", "hidden"):
-            return ("px", 0.0), nguon
-        do_day = [p for p in phan if _do_dai_s08(p) or p in DO_DAY_TU_KHOA]
-        if not do_day:
-            return ("px", 3.0), nguon
-        return _chuan_do_dai(DO_DAY_SO.get(do_day[0], do_day[0])), nguon
-    return _chuan_do_dai(DO_DAY_SO.get(g, g)), nguon
+def gia_tri_flex_s10(self, nut):
+    """Hệ số giãn, hệ số co, kích thước cơ sở thắng của phần tử, tính cả flex viết gọn:
+    {'grow': (giá trị, nguồn), 'shrink': (...), 'basis': (...)}; chưa đặt thì là giá trị mặc định 0, 1, auto."""
+    uv = _cac_ung_vien_s10(self, nut, ("flex", "flex-grow", "flex-shrink", "flex-basis"))
+    ra = {}
+    for i, ten in enumerate(("grow", "shrink", "basis")):
+        cac = [x for x in uv if x[4].thuoc_tinh in ("flex", f"flex-{ten}")]
+        if not cac:
+            ra[ten] = (("0", "1", "auto")[i], "mặc định")
+            continue
+        tot = max(cac, key=_khoa_s10)
+        gt = _doc_flex(tot[4].gia_tri)[i] if tot[4].thuoc_tinh == "flex" else tot[4].gia_tri.strip().lower()
+        ra[ten] = (gt, _nguon_s10(tot) + (f", viết gọn flex: {tot[4].gia_tri}" if tot[4].thuoc_tinh == "flex" else ""))
+    return ra
 
 
-def kieu_thang_s08(self, chon, mong_doi, ten_muc, so=1, trang=None):
-    """Như kieu_thang() của Session 06, dùng gia_tri_thang_s08."""
+def gia_tri_gap_s10(self, nut):
+    """Khoảng cách giữa hai dòng và giữa hai phần tử cùng dòng thắng của hộp: {'row': (giá trị, nguồn), 'column': (...)}."""
+    uv = _cac_ung_vien_s10(self, nut, ("gap", "row-gap", "column-gap"))
+    ra = {}
+    for i, ten in enumerate(("row", "column")):
+        cac = [x for x in uv if x[4].thuoc_tinh in ("gap", f"{ten}-gap")]
+        if not cac:
+            ra[ten] = ("normal", "chưa đặt (0)")
+            continue
+        tot = max(cac, key=_khoa_s10)
+        g = tot[4].gia_tri.strip().lower()
+        if tot[4].thuoc_tinh == "gap":
+            p = g.split()
+            g = p[i] if len(p) == 2 else p[0]
+        ra[ten] = (g, _nguon_s10(tot))
+    return ra
+
+
+def _cung_nghia_s10(tt, thuc, mong):
+    """So theo nghĩa như cung_nghia(), thêm độ dài (px và rem quy về px) cho các thuộc tính hộp, Flexbox."""
+    if isinstance(mong, (tuple, list)):
+        return any(_cung_nghia_s10(tt, thuc, m) for m in mong)
+    if callable(mong):
+        return bool(mong(thuc))
+    if cung_nghia(tt, thuc, mong):
+        return True
+    a, b = px_s10(str(thuc)), px_s10(str(mong))
+    return a is not None and b is not None and abs(a - b) < 0.01
+
+
+def hop_linh_hoat(self, chon, ten_muc, mong=None, con=None, so_con=None, trang=None):
+    """Mọi phần tử khớp `chon` là hộp linh hoạt: display thắng là flex. `mong` = {thuộc tính của hộp: giá trị} so với quy tắc thắng
+    (gap so cả khoảng giữa hai dòng và giữa hai phần tử cùng dòng; độ dài px và rem quy về px). `con`, `so_con`: hộp có đúng
+    `so_con` con trực tiếp khớp bộ chọn `con` (một chuỗi hoặc bộ nhiều bộ chọn), và không có con trực tiếp nào khác (hộp linh hoạt chỉ xếp con trực tiếp).
+    Khi display: flex chưa thắng ở phần tử này, báo quy tắc đặt display: flex nhầm cho con hoặc cho tổ tiên của nó."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t = self._trang(trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    phan = tach_bo_chon(chuan_bo_chon(chon))
+    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)]
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi = []
+    for n in ds:
+        gt, nguon, _ = self.gia_tri_thang_s10(n, "display")
+        ten = f"{n.ten_goi()} ({chon})"
+        if (gt or "").strip().lower() != "flex":
+            hien = f"{gt}, lấy từ {nguon}" if gt is not None else "không đặt (các con vẫn xếp chồng từ trên xuống)"
+            loi.append(f"{ten}: display thắng là {hien}; cần flex.")
+            for c in n.phan_tu_con():
+                g2, n2, _ = self.gia_tri_thang_s10(c, "display")
+                if (g2 or "").strip().lower() == "flex":
+                    loi.append(f"{n2} đặt display: flex cho {c.ten_goi()}, là CON của {chon}: mỗi con thành một hộp riêng, "
+                               f"các con vẫn không xếp hàng. Đặt display: flex cho chính phần tử cha {chon}.")
+                    break
+            x = n.cha
+            while x is not None and not x.ten.startswith("#"):
+                g2, n2, _ = self.gia_tri_thang_s10(x, "display")
+                if (g2 or "").strip().lower() == "flex":
+                    loi.append(f"{n2} đặt display: flex cho {x.ten_goi()}, là tổ tiên của {chon}: hộp linh hoạt chỉ xếp con trực tiếp, "
+                               f"không xếp các con của {chon}.")
+                    break
+                x = x.cha
+            continue
+        for tt, can in (mong or {}).items():
+            can_ghi = " hoặc ".join(map(str, can)) if isinstance(can, (tuple, list)) else str(can)
+            if tt == "gap":
+                gap = self.gia_tri_gap_s10(n)
+                for huong, nhan in (("row", "giữa hai dòng"), ("column", "giữa hai phần tử cùng dòng")):
+                    g, ng = gap[huong]
+                    if g == "normal" or not _cung_nghia_s10("gap", g, can):
+                        loi.append(f"{ten}: khoảng cách {nhan} là {g if g != 'normal' else '0'}, lấy từ {ng}; đề cần {can_ghi}.")
+                continue
+            g, ng, _ = self.gia_tri_thang_s10(n, tt)
+            if g is None or not _cung_nghia_s10(tt, g, can):
+                hien = f"{g}, lấy từ {ng}" if g is not None else "không đặt (giá trị mặc định)"
+                loi.append(f"{ten}: {tt} thắng là {hien}; đề cần {can_ghi}.")
+        if con is not None:
+            cac_chon = [con] if isinstance(con, str) else list(con)
+            ghi_con = " hoặc ".join(cac_chon)
+            cac_pc = [tach_bo_chon(chuan_bo_chon(x)) for x in cac_chon]
+            cac_con = n.phan_tu_con()
+            khop = [c for c in cac_con if any(pc and khop_phan_tu(c, pc) for pc in cac_pc)]
+            if so_con is not None and len(khop) != so_con:
+                loi.append(f"{ten} có {len(khop)} con trực tiếp khớp {ghi_con}, cần {so_con}.")
+            la = [c for c in cac_con if c not in khop]
+            if la:
+                loi.append(f"{ten}: con trực tiếp {la[0].ten_goi()} không khớp {ghi_con}; hộp linh hoạt xếp mọi con trực tiếp, "
+                           f"phần tử bọc thêm ở giữa làm các phần tử bên trong không còn là phần tử linh hoạt.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def phan_tu_co_gian(self, chon, ten_muc, gian_toi_thieu=1, co_so=None, so=1, trang=None):
+    """Mọi phần tử khớp `chon` (ít nhất `so` phần tử) có hệ số giãn thắng từ `gian_toi_thieu` trở lên và, nếu có `co_so`
+    (độ dài như '240px', hoặc bộ (nhỏ nhất, lớn nhất) theo px), kích thước cơ sở thắng đúng giá trị đó. Tính cả flex viết gọn.
+    Kích thước cơ sở 0% (flex: 1) hay auto được báo kèm hệ quả."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t = self._trang(trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    phan = tach_bo_chon(chuan_bo_chon(chon))
+    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)]
+    loi = []
+    if len(ds) < so:
+        loi.append(f"Trang mới có {len(ds)} phần tử khớp {chon}, cần {so}.")
+    da_bao = set()
+    for n in ds:
+        f = self.gia_tri_flex_s10(n)
+        gian, ng = f["grow"]
+        if float(gian) < gian_toi_thieu:
+            m = (f"{chon}: hệ số giãn thắng là {gian} ({ng}); cần từ {gian_toi_thieu} để các phần tử chia nhau chỗ thừa của dòng, "
+                 "không để trống một khoảng ở cuối dòng.")
+            if m not in da_bao:
+                da_bao.add(m)
+                loi.append(m)
+        if co_so is not None:
+            b, nb = f["basis"]
+            px = px_s10(b)
+            if isinstance(co_so, (tuple, list)):
+                dung = px is not None and co_so[0] <= px <= co_so[1]
+                can = f"từ {co_so[0]:g}px đến {co_so[1]:g}px"
+            else:
+                dung = px is not None and px_s10(co_so) is not None and abs(px - px_s10(co_so)) < 0.01
+                can = co_so
+            if not dung:
+                them = ""
+                if b in ("0%", "0", "0px"):
+                    them = (" Kích thước cơ sở 0 (như flex: 1): mọi phần tử bắt đầu từ 0 nên chen nhau trên một dòng, chỉ xuống dòng khi "
+                            "không còn chỗ cho chữ dài nhất; số phần tử mỗi dòng theo độ dài chữ, không theo bản thiết kế.")
+                elif b == "auto":
+                    them = " Kích thước cơ sở auto: theo nội dung, số phần tử mỗi dòng phụ thuộc độ dài chữ, không theo bản thiết kế."
+                m = f"{chon}: kích thước cơ sở thắng là {b} ({nb}); đề cần {can}.{them}"
+                if m not in da_bao:
+                    da_bao.add(m)
+                    loi.append(m)
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def khong_dat_thuoc_tinh(self, chon, cac_thuoc_tinh, ten_muc, goi_y="", trang=None):
+    """Không quy tắc nào (tệp CSS hay style nội tuyến) đặt các thuộc tính trong `cac_thuoc_tinh` cho phần tử khớp `chon`,
+    trừ giá trị không gây tác dụng (0, auto, none). Dùng cho: bề rộng cố định của thẻ, lề thay cho gap, float."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t = self._trang(trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    phan = tach_bo_chon(chuan_bo_chon(chon))
+    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)]
+    loi, da = [], set()
+    for n in ds:
+        for uv in _cac_ung_vien_s10(self, n, tuple(cac_thuoc_tinh)):
+            k = uv[4]
+            g = k.gia_tri.strip().lower()
+            if all(p in ("0", "auto", "none", "0px", "initial") for p in g.split()):
+                continue
+            m = f"Dòng {k.dong}: \"{uv[6]}\" đặt {k.thuoc_tinh}: {k.gia_tri} cho {chon}. {goi_y}".strip()
+            if m not in da:
+                da.add(m)
+                loi.append(m)
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def kieu_thang_s10(self, chon, mong_doi, ten_muc, so=1, trang=None):
+    """Như kieu_thang() của Session 06, dùng gia_tri_thang_s10 và so độ dài theo px (rem quy về px)."""
     if self.css is None:
         return self._chua_co_css(ten_muc)
     t = self._trang(trang)
@@ -2021,36 +2265,37 @@ def kieu_thang_s08(self, chon, mong_doi, ten_muc, so=1, trang=None):
         loi.append(f"Trang mới có {len(ds)} phần tử khớp {chon}, cần {so}.")
     for n in ds:
         for tt, mong in mong_doi.items():
-            gt, nguon, uv = self.gia_tri_thang_s08(n, tt)
-            if gt is None or not cung_nghia(tt, gt, mong):
+            gt, nguon, _ = self.gia_tri_thang_s10(n, tt)
+            if gt is None or not _cung_nghia_s10(tt, gt, mong):
                 can = " hoặc ".join(map(str, mong)) if isinstance(mong, (tuple, list)) else str(mong)
                 loi.append(f"{n.ten_goi()} (\"{n.chu()[:28]}\"): {tt} thắng là {gt if gt is not None else 'không đặt'}, "
                            f"lấy từ {nguon}; đề cần {can}.")
     return self._ghi(not loi, ten_muc, loi)
 
 
-def gia_tri_hop_le_s08(self):
-    """Như gia_tri_hop_le_s06(), cộng thuộc tính hộp đầy đủ, định vị và bóng đổ."""
+def gia_tri_hop_le_s10(self):
+    """Như gia_tri_hop_le(), cộng thuộc tính hộp, định vị, Flexbox."""
     ten_muc = "Giá trị hợp lệ: mã màu có # và đủ chữ số, số đo có đơn vị, từ khóa viết đúng"
     if self.css is None:
         return self._chua_co_css(ten_muc)
     loi = []
     for q, k in self.css.tat_ca_khai_bao():
-        van_de = kiem_gia_tri(k.thuoc_tinh, k.gia_tri) or kiem_gia_tri_s08(k.thuoc_tinh, k.gia_tri)
+        van_de = kiem_gia_tri(k.thuoc_tinh, k.gia_tri) or kiem_gia_tri_s10(k.thuoc_tinh, k.gia_tri)
         if van_de:
             loi.append(f"Dòng {k.dong} ({k.thuoc_tinh}): {van_de}.")
     return self._ghi(not loi, ten_muc, loi)
 
 
-def pham_vi_s08(self):
-    """Chỉ dùng thuộc tính, đơn vị, bộ chọn đã học tới Session 07 và box-shadow (bổ sung của Session 08)."""
-    ten_muc = "Chỉ dùng thuộc tính, đơn vị, bộ chọn đã học (tới Session 07 và box-shadow của buổi này)"
+def pham_vi_s10(self):
+    """Chỉ dùng thuộc tính, đơn vị, bộ chọn đã học tới Session 09 (cộng box-shadow của buổi thực hành Session 08)."""
+    ten_muc = "Chỉ dùng thuộc tính, đơn vị, bộ chọn đã học (tới Session 09); không float, Grid, media query"
     if self.css is None:
         return self._chua_co_css(ten_muc)
     loi = []
     for q in self.css.quy_tac:
         if q.lenh_at and q.lenh_at not in ("import", "charset"):
-            them = " (media query học ở Session 11)" if q.lenh_at == "media" else ""
+            them = (" (media query học ở Session 11; buổi này bố cục co giãn bằng flex-wrap và kích thước cơ sở)"
+                    if q.lenh_at == "media" else "")
             loi.append(f"Dòng {q.dong}: lệnh @{q.lenh_at} chưa học{them}.")
     for q in self.css.cac_quy_tac_kieu():
         for b in q.cac_bo_chon:
@@ -2060,400 +2305,270 @@ def pham_vi_s08(self):
                 loi.append(f"Dòng {q.dong}: bộ chọn \"{b}\" dùng cú pháp chưa học (lớp giả :, bộ chọn thuộc tính [ ], + hoặc ~).")
         for k in q.khai_bao:
             tt = k.thuoc_tinh
-            if tt in THUOC_TINH_DA_HOC_S08:
-                van_de = pham_vi_gia_tri_s08(tt, k.gia_tri)
+            if tt in THUOC_TINH_DA_HOC_S10:
+                van_de = pham_vi_gia_tri_s10(tt, k.gia_tri)
                 if van_de:
                     loi.append(f"Dòng {k.dong}: {van_de}")
-            elif tt in GOI_Y_CHUA_HOC_S08:
-                loi.append(f"Dòng {k.dong}: thuộc tính {tt}: {GOI_Y_CHUA_HOC_S08[tt]}.")
+            elif tt in GOI_Y_CHUA_HOC_S10:
+                loi.append(f"Dòng {k.dong}: thuộc tính {tt}: {GOI_Y_CHUA_HOC_S10[tt]}.")
             elif tt in THUOC_TINH_CHUA_HOC_S05:
                 loi.append(f"Dòng {k.dong}: thuộc tính {tt} chưa học ở buổi này.")
             else:
                 loi.append(f"Dòng {k.dong}: không có thuộc tính \"{tt}\" trong danh sách đã học (gõ sai tên?).")
             if tt in ("font-size", "line-height"):
                 m = re.fullmatch(r"[0-9]*\.?[0-9]+([a-z%]+)", k.gia_tri.lower())
-                if m and m.group(1) not in DON_VI_S08:
-                    loi.append(f"Dòng {k.dong}: đơn vị {m.group(1)} chưa học (đã học: {', '.join(DON_VI_S08)}).")
+                if m and m.group(1) not in DON_VI_S10:
+                    loi.append(f"Dòng {k.dong}: đơn vị {m.group(1)} chưa học (đã học: {', '.join(DON_VI_S10)}).")
     return self._ghi(not loi, ten_muc, loi)
 
 
-def _vi_tri_cua_quy_tac(bk, q):
-    """position viết sau cùng trong quy tắc q hoặc trong quy tắc khác có cùng bộ chọn; (giá trị, có tọa độ khác auto)."""
-    vt, toa_do = None, False
-    for x in bk.css.cac_quy_tac_kieu():
-        if x.cac_bo_chon != q.cac_bo_chon:
-            continue
-        for k in x.khai_bao:
-            if k.thuoc_tinh == "position" and not kiem_gia_tri_s08("position", k.gia_tri):
-                vt = k.gia_tri.strip().lower()
-            if k.thuoc_tinh in TOA_DO_S08 and k.gia_tri.strip().lower() != "auto":
-                toa_do = True
-    return vt, toa_do
-
-
-def _diem_tua_cua(bk, nut):
-    """Tổ tiên gần nhất có position thắng khác static, hoặc None (điểm tựa là khung đầu trang)."""
-    x = nut.cha
-    while x is not None and not x.ten.startswith("#"):
-        g, _, _ = bk.gia_tri_thang_s08(x, "position")
-        if g is not None and g.strip().lower() not in ("static", "initial", "unset", "revert"):
-            return x
-        x = x.cha
-    return None
-
-
-def dinh_vi_hop_le(self, ten_muc="Định vị dùng đúng: sticky, fixed, absolute có tọa độ; z-index đi kèm position; absolute có điểm tựa",
-                   trang=None):
-    """Ba lỗi định vị hay gặp, kiểm trên mã đã viết:
-    1. position: sticky, fixed hoặc absolute mà quy tắc (cùng bộ chọn) không có top, right, bottom hay left;
-    2. z-index trong quy tắc mà position (cùng bộ chọn) là static hoặc chưa đặt;
-    3. phần tử của trang có position thắng là absolute mà không tổ tiên nào có position khác static (điểm tựa là khung đầu trang)."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    loi = []
-    hau_qua = {"sticky": "trình duyệt coi như relative, phần tử trôi đi khi cuộn, không dính",
-               "fixed": "phần tử ra khỏi luồng nhưng không bám vào cạnh nào của khung nhìn",
-               "absolute": "phần tử ra khỏi luồng, đứng ở chỗ cũ, không bám vào góc của điểm tựa"}
-    for q in self.css.cac_quy_tac_kieu():
-        for k in q.khai_bao:
-            if k.thuoc_tinh == "position":
-                vt, toa_do = _vi_tri_cua_quy_tac(self, q)
-                if k.gia_tri.strip().lower() == vt and vt in hau_qua and not toa_do:
-                    loi.append(f"Dòng {k.dong}: \"{q.bo_chon_tho}\" có position: {vt} nhưng chưa có top, right, bottom hay left: {hau_qua[vt]}.")
-            if k.thuoc_tinh == "z-index":
-                vt, _ = _vi_tri_cua_quy_tac(self, q)
-                if vt in (None, "static"):
-                    loi.append(f"Dòng {k.dong}: \"{q.bo_chon_tho}\" có z-index nhưng position " + ("chưa đặt" if vt is None else "là static")
-                               + ": z-index chỉ có tác dụng khi position khác static.")
-    t = self._trang(trang)
-    if t is not None:
-        for n in t.tim():
-            gt, _, _ = self.gia_tri_thang_s08(n, "position")
-            if gt is not None and gt.strip().lower() == "absolute" and _diem_tua_cua(self, n) is None:
-                loi.append(f"{n.ten_goi()} (\"{n.chu()[:24]}\") có position: absolute nhưng không tổ tiên nào có position khác static: "
-                           "điểm tựa là khung đầu trang, phần tử chạy lên góc trang.")
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def diem_tua(self, chon, chon_diem_tua, ten_muc, so=1, trang=None):
-    """Mỗi phần tử khớp `chon` có position thắng là absolute và điểm tựa (tổ tiên gần nhất có position khác static) khớp
-    `chon_diem_tua`; trang có ít nhất `so` phần tử như vậy."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    t = self._trang(trang)
-    if t is None:
-        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
-    phan = tach_bo_chon(chuan_bo_chon(chon))
-    phan_tua = tach_bo_chon(chuan_bo_chon(chon_diem_tua))
-    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)]
-    loi = []
-    if len(ds) < so:
-        loi.append(f"Trang mới có {len(ds)} phần tử khớp {chon}, cần {so}.")
-    for n in ds:
-        gt, nguon, _ = self.gia_tri_thang_s08(n, "position")
-        if gt is None or gt.strip().lower() != "absolute":
-            loi.append(f"{n.ten_goi()} (\"{n.chu()[:24]}\"): position thắng là {gt or 'không đặt (static)'}, lấy từ {nguon}; cần absolute.")
-            continue
-        tua = _diem_tua_cua(self, n)
-        if tua is None:
-            loi.append(f"{n.ten_goi()} (\"{n.chu()[:24]}\"): không tổ tiên nào có position khác static, điểm tựa là khung đầu trang; "
-                       f"điểm tựa cần là {chon_diem_tua}.")
-        elif not khop_phan_tu(tua, phan_tua):
-            lop = f" mang lớp \"{tua.tt.get('class')}\"" if tua.tt.get("class") else ""
-            loi.append(f"{n.ten_goi()} (\"{n.chu()[:24]}\"): điểm tựa đang là {tua.ten_goi()}{lop} (tổ tiên gần nhất có position "
-                       f"khác static), cần là {chon_diem_tua}.")
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def css_reset(self, ten_muc="Quy tắc * ở đầu tệp: box-sizing: border-box, margin: 0, padding: 0"):
-    """Quy tắc kiểu đầu tiên của tệp (sau @import nếu có) có bộ chọn * và đủ ba khai báo của bước khởi tạo."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    qt = self.css.cac_quy_tac_kieu()
-    sao = [q for q in qt if q.cac_bo_chon == ["*"]]
-    if not sao:
-        return self._ghi(False, ten_muc, ["Chưa có quy tắc nào có bộ chọn * (đặt lại hộp cho mọi phần tử)."])
-    loi = self._so_khai_bao(sao, {"box-sizing": "border-box", "margin": BonPhia("0"), "padding": BonPhia("0")}, "Quy tắc *")
-    if qt and qt[0] is not sao[0]:
-        loi.append(f"Quy tắc * đang ở dòng {sao[0].dong}, sau quy tắc \"{qt[0].bo_chon_tho}\" (dòng {qt[0].dong}); quy ước của môn: đặt ở đầu tệp.")
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def co_chu_rem(self, ten_muc="Cỡ chữ ghi bằng rem (quy ước từ Session 07: px của bản thiết kế chia 16)"):
-    """Mọi khai báo font-size dùng đơn vị rem."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    loi = []
-    for q, k in self.css.tat_ca_khai_bao():
-        if k.thuoc_tinh != "font-size":
-            continue
-        g = k.gia_tri.strip().lower()
-        if g in TU_KHOA_CHUNG or kiem_gia_tri("font-size", g):
-            continue
-        d = _do_dai_s08(g)
-        if d is None or d[1] != "rem":
-            goi_y = f" (viết {d[0] / 16:g}rem)" if d and d[1] == "px" else ""
-            them = "; em nhân với cỡ chữ của cha, lồng nhau thì cộng dồn" if d and d[1] == "em" else ""
-            loi.append(f"Dòng {k.dong}: font-size: {k.gia_tri}{goi_y}{them}.")
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def be_rong_ngoai(self, chon, vung_chua, ten_muc, so=1, trang=None):
-    """Ước lượng trên mã bề rộng hộp tính đến viền của mỗi phần tử khớp `chon` (width bằng px hoặc rem, đệm và viền trái phải,
-    box-sizing thắng) và so với `vung_chua` px (bề rộng vùng nội dung của khối cha ở khung nhìn đề nêu). Số đo thật: trình duyệt."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    t = self._trang(trang)
-    phan = tach_bo_chon(chuan_bo_chon(chon))
-    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)] if t else []
-    loi = []
-    if len(ds) < so:
-        loi.append(f"Trang mới có {len(ds)} phần tử khớp {chon}, cần {so}.")
-    for n in ds:
-        w, nguon_w, _ = self.gia_tri_thang_s08(n, "width")
-        wc = _chuan_do_dai(w) if w else None
-        if not wc or wc[0] != "px":
-            loi.append(f"{n.ten_goi()}: width thắng là {w or 'không đặt'} ({nguon_w}); đề cần bề rộng ghi bằng rem hoặc px.")
-            continue
-        bs, _, _ = self.gia_tri_thang_s08(n, "box-sizing")
-        bs = (bs or "content-box").strip().lower()
-        cong, chi_tiet = 0.0, []
-        for goc, ten in (("padding", "đệm"), ("border-width", "viền")):
-            tong = 0.0
-            for phia in ("left", "right"):
-                v, _ = self.gia_tri_canh(n, goc, phia)
-                if v and v[0] == "px":
-                    tong += v[1]
-            cong += tong
-            chi_tiet.append(f"{ten} trái phải {tong:g}px")
-        ngoai = wc[1] if bs == "border-box" else wc[1] + cong
-        if ngoai > vung_chua + 0.01:
-            loi.append(f"{n.ten_goi()}: box-sizing {bs}, width {wc[1]:g}px, {', '.join(chi_tiet)}: hộp rộng {ngoai:g}px, "
-                       f"vùng chứa chỉ {vung_chua:g}px; trang cuộn ngang trên điện thoại."
-                       + (" Thiếu quy tắc * { box-sizing: border-box; } ở đầu tệp?" if bs != "border-box" else ""))
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def kiem_tep_css_s08(self, cac_trang=()):
-    """Như kiem_tep_css_s06() nhưng dùng gia_tri_hop_le_s08(), pham_vi_s08() và thêm dinh_vi_hop_le()."""
+def kiem_tep_css_s10(self, cac_trang=()):
+    """Như kiem_tep_css() nhưng dùng gia_tri_hop_le_s10() và pham_vi_s10() (phạm vi tới Session 09)."""
     self.cu_phap_css()
-    self.gia_tri_hop_le_s08()
-    self.pham_vi_s08()
+    self.gia_tri_hop_le_s10()
+    self.pham_vi_s10()
     self.khong_important()
     self.khong_bo_chon_id()
     self.bo_chon_khop_html(cac_trang)
     self.import_dau_tep()
-    self.dinh_vi_hop_le()
     self.quy_uoc_css()
 
 
-class BonPhia(MoTa):
-    """Giá trị mong đợi cho margin, padding (1 đến 4 giá trị), so theo nghĩa: BonPhia("0 auto 1.5rem") nhận "0 auto 24px 0" hay
-    "0px auto 1.5rem"; rem quy về px với 1rem = 16px; 0 không cần đơn vị. Kế thừa MoTa để thông báo thiếu khai báo ghi giá trị cần."""
-
-    def __init__(self, gia_tri):
-        self.gia_tri = gia_tri
-        self.bon = _bon_phia_s08(gia_tri)
-        super().__init__(lambda thuc: self.bon is not None and _bon_phia_s08(thuc) == self.bon, gia_tri)
-
-
-class DoDai(MoTa):
-    """Giá trị mong đợi là một độ dài (width, top, border-radius...): DoDai("21rem") nhận "21rem" và "336px"."""
-
-    def __init__(self, gia_tri):
-        self.gia_tri = gia_tri
-        self.so = _chuan_do_dai(gia_tri)
-        super().__init__(lambda thuc: len(thuc.split()) == 1 and self.so is not None and _chuan_do_dai(thuc.split()[0]) == self.so, gia_tri)
-
-
-class Bong(MoTa):
-    """Giá trị mong đợi cho box-shadow một bóng: Bong("0 2px 8px rgba(29, 53, 87, 0.15)"), so độ dài và màu theo nghĩa."""
-
-    def __init__(self, gia_tri):
-        self.gia_tri = gia_tri
-        self.bong = _doc_bong(gia_tri)
-        super().__init__(lambda thuc: self.bong is not None and len(tach_cap_dau(thuc, ",")) == 1 and _doc_bong(thuc) == self.bong, gia_tri)
-
-
-for _ham in (gia_tri_thang_s08, gia_tri_canh, kieu_thang_s08, gia_tri_hop_le_s08, pham_vi_s08, dinh_vi_hop_le, diem_tua, css_reset,
-             co_chu_rem, be_rong_ngoai, kiem_tep_css_s08):
+for _ham in (gia_tri_thang_s10, gia_tri_flex_s10, gia_tri_gap_s10, hop_linh_hoat, phan_tu_co_gian, khong_dat_thuoc_tinh,
+             kieu_thang_s10, gia_tri_hop_le_s10, pham_vi_s10, kiem_tep_css_s10):
     setattr(BaiKiemCss, _ham.__name__, _ham)
 del _ham
 
 
-
 # ======================================================================
-# Bổ sung ở Session 07 (ngân hàng bài tập về nhà của buổi lý thuyết "CSS cơ bản (02): Box Model & Position").
-# Không đổi hành vi các hàm phía trên: mọi hàm mới có tên riêng (đuôi _s07 hoặc tên mới), gắn thêm vào BaiKiemCss ở cuối tệp.
-# - pham_vi_s07, kiem_tep_css_s07: phạm vi tới Session 07 = phạm vi của khối Session 08 trừ box-shadow (box-shadow chỉ được
-#   giới thiệu ở buổi thực hành Session 08).
-# - border_box_dau_tep: quy tắc * { box-sizing: border-box; } đứng đầu tệp (quy ước của Lesson 02; margin, padding 0 không bắt buộc).
-# - be_rong_co_dinh: không khai báo width cố định (px, rem) lớn hơn ngưỡng (làm trang cuộn ngang trên điện thoại).
-# - absolute_dan_trang: không dùng position: absolute cho khối dàn trang (header, nav, main, section, footer...).
-# - don_vi_khai_bao: mọi khai báo của một thuộc tính (trong quy tắc đã cho) dùng đúng các đơn vị đề yêu cầu.
-# - DungDonVi: giá trị mong đợi đúng cả số lẫn đơn vị (1.125rem khác 18px).
-# - canh_hop: giá trị thắng của từng cạnh (padding, margin, độ dày viền) của phần tử, tính cả thứ tự viết.
+# Bổ sung ở Session 09 (bài tập về nhà buổi lý thuyết "CSS Layout (01): Flexbox"). Không đổi hành vi các hàm phía trên:
+# mọi hàm mới có tên mới (đuôi _s09 hoặc tên riêng) và được gắn thêm vào BaiKiemCss ở cuối tệp. Phạm vi CSS giữ như Session 10
+# (tới Session 09: mô hình hộp, định vị, đơn vị tương đối, một bóng box-shadow, Flexbox).
+# - huong_dong_s09, hop_huong_dong: hướng (flex-direction) và cách xuống dòng (flex-wrap) thắng của hộp, tính cả flex-flow viết gọn
+#   (hop_linh_hoat của Session 10 chỉ đọc từng thuộc tính riêng nên không thấy flex-flow).
+# - kiem_gap_s09: khoảng cách giữa hai dòng (row-gap) và giữa hai phần tử cùng dòng (column-gap) thắng, tính cả gap viết gọn.
+# - khong_hop_linh_hoat: phần tử KHÔNG là hộp linh hoạt (giữ xếp dọc), dùng khi đề cấm đặt display: flex quá tay.
+# - danh_sach_dat_lai: danh sách bỏ vùng đệm trái và dấu đầu dòng (padding hoặc padding-left bằng 0; list-style: none).
+# - khong_gia_tri_s09: giá trị thắng của một thuộc tính không nằm trong danh sách cấm (flex-direction, flex-wrap tính cả flex-flow).
+# - khong_le_giua_con: các con trực tiếp của hộp (và cháu, nếu sau=2) không có lề thay cho gap.
+# - khoang_cach_toi_thieu: gap thắng (hai chiều, hoặc một chiều) từ một ngưỡng px trở lên (đề mở: sinh viên tự chọn khoảng cách).
+# - chieu_cao_toi_thieu: height thắng là độ dài (px, rem) từ một ngưỡng trở lên (căn dọc cần hộp cao hơn nội dung).
 # ======================================================================
-THUOC_TINH_DA_HOC_S07 = THUOC_TINH_DA_HOC_S08 - THUOC_TINH_BO_SUNG_S08
-KHOI_DAN_TRANG_S07 = ("header", "nav", "main", "section", "aside", "footer", "ul", "ol", "table", "form")
-
-
-def pham_vi_s07(self):
-    """Chỉ dùng thuộc tính, đơn vị, bộ chọn đã học tới Session 07 (như pham_vi_s08 nhưng box-shadow là chưa học)."""
-    ten_muc = "Chỉ dùng thuộc tính, đơn vị, bộ chọn đã học (tới Session 07)"
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    loi = []
-    for q in self.css.quy_tac:
-        if q.lenh_at and q.lenh_at not in ("import", "charset"):
-            them = " (media query học ở Session 11)" if q.lenh_at == "media" else ""
-            loi.append(f"Dòng {q.dong}: lệnh @{q.lenh_at} chưa học{them}.")
-    for q in self.css.cac_quy_tac_kieu():
-        for b in q.cac_bo_chon:
-            if not b:
-                loi.append(f"Dòng {q.dong}: nhóm bộ chọn có một bộ chọn rỗng (thừa dấu phẩy).")
-            elif tach_bo_chon(b) is None:
-                loi.append(f"Dòng {q.dong}: bộ chọn \"{b}\" dùng cú pháp chưa học (lớp giả :, bộ chọn thuộc tính [ ], + hoặc ~).")
-        for k in q.khai_bao:
-            tt = k.thuoc_tinh
-            if tt in THUOC_TINH_DA_HOC_S07:
-                van_de = pham_vi_gia_tri_s08(tt, k.gia_tri)
-                if van_de:
-                    loi.append(f"Dòng {k.dong}: {van_de}")
-            elif tt in THUOC_TINH_BO_SUNG_S08:
-                loi.append(f"Dòng {k.dong}: thuộc tính {tt} chưa học ở buổi này (bóng đổ giới thiệu ở buổi thực hành Session 08).")
-            elif tt in GOI_Y_CHUA_HOC_S08:
-                loi.append(f"Dòng {k.dong}: thuộc tính {tt}: {GOI_Y_CHUA_HOC_S08[tt]}.")
-            elif tt in THUOC_TINH_CHUA_HOC_S05:
-                loi.append(f"Dòng {k.dong}: thuộc tính {tt} chưa học ở buổi này.")
-            else:
-                loi.append(f"Dòng {k.dong}: không có thuộc tính \"{tt}\" trong danh sách đã học (gõ sai tên?).")
-            if tt in ("font-size", "line-height"):
-                m = re.fullmatch(r"[0-9]*\.?[0-9]+([a-z%]+)", k.gia_tri.lower())
-                if m and m.group(1) not in DON_VI_S08:
-                    loi.append(f"Dòng {k.dong}: đơn vị {m.group(1)} chưa học (đã học: {', '.join(DON_VI_S08)}).")
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def kiem_tep_css_s07(self, cac_trang=()):
-    """Như kiem_tep_css_s08() nhưng phạm vi là pham_vi_s07() (không có box-shadow)."""
-    self.cu_phap_css()
-    self.gia_tri_hop_le_s08()
-    self.pham_vi_s07()
-    self.khong_important()
-    self.khong_bo_chon_id()
-    self.bo_chon_khop_html(cac_trang)
-    self.import_dau_tep()
-    self.dinh_vi_hop_le()
-    self.quy_uoc_css()
-
-
-def border_box_dau_tep(self, ten_muc="Quy tắc * { box-sizing: border-box; } đứng đầu tệp CSS"):
-    """Quy tắc kiểu đầu tiên của tệp (sau @import nếu có) có bộ chọn * và khai báo box-sizing: border-box."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    qt = self.css.cac_quy_tac_kieu()
-    sao = [q for q in qt if q.cac_bo_chon == ["*"]
-           and any(k.thuoc_tinh == "box-sizing" and k.gia_tri.strip().lower() == "border-box" for k in q.khai_bao)]
-    if not sao:
-        return self._ghi(False, ten_muc, ["Chưa có quy tắc * khai báo box-sizing: border-box: mặc định content-box, phần tử có width "
-                                          "cộng thêm đệm và viền hai bên nên rộng hơn số đã viết."])
-    if qt[0] is not sao[0]:
-        return self._ghi(False, ten_muc, [f"Quy tắc * đang ở dòng {sao[0].dong}, sau quy tắc \"{qt[0].bo_chon_tho}\" (dòng {qt[0].dong}); "
-                                          "quy ước của môn: đặt ở đầu tệp để các quy tắc viết sau còn đổi lại được."])
-    return self._ghi(True, ten_muc)
-
-
-def be_rong_co_dinh(self, toi_da=358, ten_muc=None):
-    """Mọi khai báo width ghi bằng px hoặc rem (1rem = 16px) không lớn hơn `toi_da` px. Mặc định 358 px: khung nhìn 390 px trừ
-    lề 16 px hai bên. Bề rộng theo cha (%) hoặc khung nhìn (vw) không bị tính."""
-    ten_muc = ten_muc or f"Không đặt bề rộng cố định lớn hơn {toi_da} px (trang cuộn ngang trên điện thoại 390 px)"
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    loi = []
-    for q, k in self.css.tat_ca_khai_bao():
-        if k.thuoc_tinh != "width" or kiem_gia_tri_s08("width", k.gia_tri):
+def huong_dong_s09(self, nut):
+    """Hướng và cách xuống dòng thắng của hộp, tính cả flex-flow: {'direction': (giá trị, nguồn), 'wrap': (giá trị, nguồn)}.
+    flex-flow đặt cả hai: phần không ghi trong flex-flow lấy giá trị mặc định (row, nowrap)."""
+    uv = _cac_ung_vien_s10(self, nut, ("flex-direction", "flex-wrap", "flex-flow"))
+    ra = {}
+    for ten, thuoc, tu_khoa, mac_dinh in (("direction", "flex-direction", GIA_TRI_TU_KHOA_S10["flex-direction"], "row"),
+                                          ("wrap", "flex-wrap", GIA_TRI_TU_KHOA_S10["flex-wrap"], "nowrap")):
+        cac = [x for x in uv if x[4].thuoc_tinh in (thuoc, "flex-flow")]
+        if not cac:
+            ra[ten] = (mac_dinh, "mặc định")
             continue
-        d = _chuan_do_dai(k.gia_tri)
-        if d and d[0] == "px" and d[1] > toi_da:
-            loi.append(f"Dòng {k.dong}: \"{q.bo_chon_tho}\" có width: {k.gia_tri} ({d[1]:g} px), rộng hơn {toi_da} px: ở 390 px trang cuộn ngang. "
-                       "Bề rộng theo phần tử cha dùng %.")
-    return self._ghi(not loi, ten_muc, loi)
+        tot = max(cac, key=_khoa_s10)
+        g = tot[4].gia_tri.strip().lower()
+        if tot[4].thuoc_tinh == "flex-flow":
+            ra[ten] = (next((p for p in g.split() if p in tu_khoa), mac_dinh), _nguon_s10(tot))
+        else:
+            ra[ten] = (g, _nguon_s10(tot))
+    return ra
 
 
-def absolute_dan_trang(self, ten_muc="Không dùng position: absolute để dàn các khối của trang", trang=None, cac_the=KHOI_DAN_TRANG_S07):
-    """Không phần tử dàn trang nào (header, nav, main, section, aside, footer, danh sách, bảng, biểu mẫu) có position thắng là
-    absolute: absolute ra khỏi luồng, khối sau chạy lên chồng vào; dàn trang dùng luồng thông thường (Session 07 Lesson 03)."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
+def _cac_nut_s09(self, chon, trang=None):
     t = self._trang(trang)
     if t is None:
-        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
-    loi = []
-    for n in t.tim():
-        if n.ten in cac_the:
-            gt, nguon, _ = self.gia_tri_thang_s08(n, "position")
-            if gt is not None and gt.strip().lower() == "absolute":
-                loi.append(f"{n.ten_goi()} có position: absolute (lấy từ {nguon}): khối ra khỏi luồng, nội dung phía sau chạy lên chồng vào.")
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def don_vi_khai_bao(self, thuoc_tinh, cac_don_vi, ten_muc, bo_chon=None):
-    """Mọi khai báo `thuoc_tinh` (chỉ trong quy tắc có bộ chọn thuộc `bo_chon` nếu cho; chuỗi hoặc bộ) ghi bằng một trong
-    `cac_don_vi` (ví dụ ("%",) hoặc ("rem",)); 0 và auto được chấp nhận. Không có khai báo nào: chưa đạt."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    cach = None if bo_chon is None else {chuan_bo_chon(b) for b in ([bo_chon] if isinstance(bo_chon, str) else bo_chon)}
-    co, loi = 0, []
-    for q, k in self.css.tat_ca_khai_bao():
-        if k.thuoc_tinh != thuoc_tinh or (cach is not None and not cach & set(q.cac_bo_chon)):
-            continue
-        co += 1
-        for p in k.gia_tri.lower().split():
-            if p == "auto":
-                continue
-            d = _do_dai_s08(p)
-            if d is None or (d[0] != 0 and d[1] not in cac_don_vi):
-                loi.append(f"Dòng {k.dong}: \"{q.bo_chon_tho}\" có {thuoc_tinh}: {k.gia_tri}; đề cần đơn vị {' hoặc '.join(cac_don_vi)}.")
-                break
-    if not co:
-        noi = f" trong quy tắc {' / '.join(sorted(cach))}" if cach else ""
-        return self._ghi(False, ten_muc, [f"Chưa có khai báo {thuoc_tinh} nào{noi}."])
-    return self._ghi(not loi, ten_muc, loi)
-
-
-def canh_hop(self, chon, goc, mong_doi, ten_muc, so=1, trang=None):
-    """Mỗi phần tử khớp `chon` có giá trị THẮNG của từng cạnh trong `mong_doi` ({"top": "1rem", "left": "6px"...}) đúng theo nghĩa,
-    với goc là padding, margin hoặc border-width; tính cả cách viết gọn, viết riêng từng cạnh và thứ tự viết (ví dụ border-left viết
-    trước border thì bị border đè)."""
-    if self.css is None:
-        return self._chua_co_css(ten_muc)
-    t = self._trang(trang)
-    if t is None:
-        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+        return None, []
     phan = tach_bo_chon(chuan_bo_chon(chon))
-    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)]
-    loi = [] if len(ds) >= so else [f"Trang mới có {len(ds)} phần tử khớp {chon}, cần {so}."]
-    ten_canh = {"top": "trên", "right": "phải", "bottom": "dưới", "left": "trái"}
+    return t, [n for n in t.tim() if phan and khop_phan_tu(n, phan)]
+
+
+def hop_huong_dong(self, chon, ten_muc, huong=None, dong=None, trang=None):
+    """Mọi phần tử khớp `chon` có hướng thắng là `huong` (một chuỗi hoặc bộ giá trị chấp nhận) và cách xuống dòng thắng là `dong`.
+    Tính cả flex-flow viết gọn. Không đặt display: flex ở đây (dùng hop_linh_hoat)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi = []
     for n in ds:
-        for phia, mong in mong_doi.items():
-            v, nguon = self.gia_tri_canh(n, goc, phia)
-            if v != _chuan_do_dai(DO_DAY_SO.get(mong, mong)):
-                hien = "không đặt" if v is None else (f"{v[1]:g}px" if v[0] == "px" else f"{v[1]:g}{v[0]}")
-                loi.append(f"{n.ten_goi()}: {goc} cạnh {ten_canh[phia]} thắng là {hien} (lấy từ {nguon}); đề cần {mong}.")
-    return self._ghi(not loi, ten_muc, loi)
+        hd = self.huong_dong_s09(n)
+        for khoa, can, ten in (("direction", huong, "flex-direction"), ("wrap", dong, "flex-wrap")):
+            if can is None:
+                continue
+            cac = [can] if isinstance(can, str) else list(can)
+            g, nguon = hd[khoa]
+            if g not in cac:
+                loi.append(f"{n.ten_goi()} ({chon}): {ten} thắng là {g}, lấy từ {nguon}; đề cần {' hoặc '.join(cac)}.")
+    return self._ghi(not loi, ten_muc, loi[:6])
 
 
-class DungDonVi(MoTa):
-    """Giá trị mong đợi là một độ dài ĐÚNG đơn vị đề cho: DungDonVi("1.125rem") nhận "1.125rem", "1.1250rem" nhưng không nhận "18px"
-    (khác DoDai, vốn quy rem về px). Dùng khi đề yêu cầu chính đơn vị (đổi px của bản thiết kế sang rem, bề rộng bằng %)."""
+def kiem_gap_s09(self, chon, ten_muc, hang=None, cot=None, trang=None):
+    """Mọi phần tử khớp `chon` có khoảng cách giữa hai dòng (`hang`) và giữa hai phần tử cùng dòng (`cot`) thắng đúng giá trị
+    (px và rem quy về px; chưa đặt là 0). Tính cả gap viết một hoặc hai giá trị."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi = []
+    for n in ds:
+        gap = self.gia_tri_gap_s10(n)
+        for khoa, can, nhan in (("row", hang, "giữa hai dòng (row-gap)"), ("column", cot, "giữa hai phần tử cùng dòng (column-gap)")):
+            if can is None:
+                continue
+            g, ng = gap[khoa]
+            if g == "normal" or not _cung_nghia_s10("gap", g, can):
+                loi.append(f"{n.ten_goi()} ({chon}): khoảng cách {nhan} là {g if g != 'normal' else '0'}, lấy từ {ng}; đề cần {can}.")
+    return self._ghi(not loi, ten_muc, loi[:6])
 
-    def __init__(self, gia_tri):
-        self.gia_tri = gia_tri
-        self.so = _do_dai_s08(gia_tri)
-        super().__init__(lambda thuc: len(thuc.split()) == 1 and self.so is not None and _do_dai_s08(thuc.split()[0]) == self.so, gia_tri)
+
+def khong_hop_linh_hoat(self, chon, ten_muc, goi_y="", trang=None):
+    """Mọi phần tử khớp `chon` KHÔNG là hộp linh hoạt (display thắng khác flex): giữ nguyên cách xếp dọc."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi = []
+    for n in ds:
+        gt, nguon, _ = self.gia_tri_thang_s10(n, "display")
+        if (gt or "").strip().lower() == "flex":
+            loi.append(f"{n.ten_goi()} ({chon}): display: flex, lấy từ {nguon}. {goi_y}".strip())
+    return self._ghi(not loi, ten_muc, loi[:6])
 
 
-for _ham in (pham_vi_s07, kiem_tep_css_s07, border_box_dau_tep, be_rong_co_dinh, absolute_dan_trang, don_vi_khai_bao, canh_hop):
+def _dem_trai_s09(self, nut):
+    """Vùng đệm trái thắng (chuỗi) từ padding hoặc padding-left, hoặc None nếu chưa đặt."""
+    uv = _cac_ung_vien_s10(self, nut, ("padding", "padding-left"))
+    if not uv:
+        return None, "chưa đặt (danh sách có vùng đệm trái 40px mặc định)"
+    tot = max(uv, key=_khoa_s10)
+    g = tot[4].gia_tri.strip().lower()
+    if tot[4].thuoc_tinh == "padding":
+        p = g.split()
+        g = p[3] if len(p) == 4 else (p[1] if len(p) in (2, 3) else p[0])
+    return g, _nguon_s10(tot)
+
+
+def danh_sach_dat_lai(self, chon, ten_muc, trang=None):
+    """Danh sách khớp `chon` đã bỏ vùng đệm trái (padding: 0) và dấu đầu dòng (list-style: none)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi = []
+    for n in ds:
+        g, ng = self._dem_trai_s09(n)
+        if g is None or px_s10(g) != 0:
+            loi.append(f"{n.ten_goi()} ({chon}): vùng đệm trái là {g if g is not None else '40px'}, {ng}; cần padding: 0 để bỏ vùng đệm có sẵn của danh sách.")
+        ls, nl, _ = self.gia_tri_thang_s10(n, "list-style")
+        if (ls or "").strip().lower() != "none":
+            loi.append(f"{n.ten_goi()} ({chon}): list-style là {ls if ls is not None else 'chưa đặt (còn dấu đầu dòng)'}; cần list-style: none.")
+    return self._ghi(not loi, ten_muc, loi[:6])
+
+
+def khong_gia_tri_s09(self, chon, thuoc_tinh, cac_gia_tri, ten_muc, goi_y="", trang=None):
+    """Giá trị thắng của `thuoc_tinh` ở mọi phần tử khớp `chon` không nằm trong `cac_gia_tri` (chưa đặt thì coi là không vi phạm).
+    flex-direction và flex-wrap tính cả flex-flow."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi = []
+    for n in ds:
+        if thuoc_tinh in ("flex-direction", "flex-wrap"):
+            g, nguon = self.huong_dong_s09(n)["direction" if thuoc_tinh == "flex-direction" else "wrap"]
+        else:
+            g, nguon, _ = self.gia_tri_thang_s10(n, thuoc_tinh)
+        if g is not None and g.strip().lower() in cac_gia_tri:
+            loi.append(f"{n.ten_goi()} ({chon}): {thuoc_tinh} thắng là {g}, lấy từ {nguon}. {goi_y}".strip())
+    return self._ghi(not loi, ten_muc, loi[:6])
+
+
+def khong_le_giua_con(self, chon, ten_muc, sau=1, trang=None):
+    """Các con trực tiếp (sau=2: cả cháu) của phần tử khớp `chon` không có lề khác 0 và auto: khoảng cách đặt bằng gap ở hộp cha."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    cac_le = ("margin", "margin-top", "margin-right", "margin-bottom", "margin-left")
+    loi, da = [], set()
+    for n in ds:
+        tang = n.phan_tu_con()
+        con = list(tang)
+        if sau >= 2:
+            con += [g for c in tang for g in c.phan_tu_con()]
+        for c in con:
+            for uv in _cac_ung_vien_s10(self, c, cac_le):
+                k = uv[4]
+                if all(p in ("0", "auto", "0px", "initial") for p in k.gia_tri.strip().lower().split()):
+                    continue
+                m = f"Dòng {k.dong}: \"{uv[6]}\" đặt {k.thuoc_tinh}: {k.gia_tri} cho con của {chon}; khoảng cách giữa các phần tử đặt bằng gap ở {chon}."
+                if m not in da:
+                    da.add(m)
+                    loi.append(m)
+    return self._ghi(not loi, ten_muc, loi[:6])
+
+
+def khoang_cach_toi_thieu(self, chon, ten_muc, toi_thieu="0.5rem", huong=("row", "column"), trang=None):
+    """gap thắng của hộp khớp `chon` từ `toi_thieu` trở lên ở các chiều trong `huong` ('row' giữa hai dòng, 'column' giữa hai phần tử cùng dòng)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    nguong = px_s10(toi_thieu)
+    loi = []
+    for n in ds:
+        gap = self.gia_tri_gap_s10(n)
+        for khoa, nhan in (("row", "giữa hai dòng"), ("column", "giữa hai phần tử cùng dòng")):
+            if khoa not in huong:
+                continue
+            g, ng = gap[khoa]
+            px = px_s10(g) if g != "normal" else 0
+            if px is None or px < nguong:
+                loi.append(f"{n.ten_goi()} ({chon}): khoảng cách {nhan} là {g if g != 'normal' else '0'}, {ng}; cần từ {toi_thieu} trở lên (đặt bằng gap).")
+    return self._ghi(not loi, ten_muc, loi[:6])
+
+
+def chieu_cao_toi_thieu(self, chon, ten_muc, toi_thieu="10rem", trang=None):
+    """height thắng của phần tử khớp `chon` là độ dài px hoặc rem từ `toi_thieu` trở lên (hộp phải cao hơn nội dung thì căn dọc mới có chỗ)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t, ds = _cac_nut_s09(self, chon, trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    nguong = px_s10(toi_thieu)
+    loi = []
+    for n in ds:
+        g, ng, _ = self.gia_tri_thang_s10(n, "height")
+        px = px_s10(g) if g is not None else None
+        if px is None or px < nguong:
+            loi.append(f"{n.ten_goi()} ({chon}): height thắng là {g if g is not None else 'chưa đặt (cao bằng nội dung)'}, {ng}; cần độ dài px hoặc rem từ {toi_thieu} trở lên.")
+    return self._ghi(not loi, ten_muc, loi[:6])
+
+
+for _ham in (huong_dong_s09, _cac_nut_s09, hop_huong_dong, kiem_gap_s09, khong_hop_linh_hoat, _dem_trai_s09, danh_sach_dat_lai,
+             khong_gia_tri_s09, khong_le_giua_con, khoang_cach_toi_thieu, chieu_cao_toi_thieu):
     setattr(BaiKiemCss, _ham.__name__, _ham)
 del _ham
