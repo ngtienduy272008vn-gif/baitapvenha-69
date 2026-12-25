@@ -20,7 +20,9 @@
           <li><a href="#lien-he">Liên hệ</a></li>
         </ul>
       </nav>
-      <div class="shop-tools">```html
+      <div class="shop-tools">
+        <!-- Dùng GET cho tìm kiếm vì chỉ truy vấn dữ liệu hiển thị (không làm thay đổi dữ liệu trên máy chủ và không chứa thông tin nhạy cảm), đồng thời từ khóa xuất hiện trên URL (?tu_khoa=...) nên dễ chia sẻ link, đánh dấu trang và tải lại kết quả; không dùng POST vì POST dành cho việc gửi dữ liệu nhạy cảm hoặc thay đổi dữ liệu trên máy chủ, làm ẩn từ khóa khỏi URL và gây cảnh báo gửi lại biểu mẫu khi tải lại trang. -->
+
 <form class="search-form" action="/tim-kiem" method="get">
   <label for="tu_khoa">Tìm kiếm:</label>
   <input
