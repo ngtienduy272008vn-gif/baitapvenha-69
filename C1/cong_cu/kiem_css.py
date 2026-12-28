@@ -2572,3 +2572,674 @@ for _ham in (huong_dong_s09, _cac_nut_s09, hop_huong_dong, kiem_gap_s09, khong_h
              khong_gia_tri_s09, khong_le_giua_con, khoang_cach_toi_thieu, chieu_cao_toi_thieu):
     setattr(BaiKiemCss, _ham.__name__, _ham)
 del _ham
+
+
+
+# ======================================================================
+# Bổ sung ở Session 11 (bài tập về nhà buổi lý thuyết "CSS Layout (02): Responsive Web Design"). Không đổi hành vi các hàm phía trên:
+# mọi hàm mới có đuôi _s11 (hoặc tên mới) và được gắn thêm vào BaiKiemCss ở cuối tệp; tệp CSS không có khối @media thì mọi hàm cũ
+# chạy như trước.
+# - Đọc khối @media: TepCss (Session 05) chỉ ghi khối @media thành một quy tắc lệnh @ và bỏ qua thân khối. Khối này đọc lại thân của
+#   từng khối (giữ đúng số dòng) và tách điều kiện: loại phương tiện screen (bỏ được), từ nối and, điều kiện min-width ("bề rộng từ")
+#   và max-width ("bề rộng đến") viết bằng px. Điều kiện sai (thiếu đơn vị px...) làm trình duyệt bỏ cả khối ở mọi bề rộng.
+# - be_rong(W): nhìn tệp CSS như trình duyệt ở bề rộng khung nhìn W px (quy tắc ngoài truy vấn cộng quy tắc của các khối có điều kiện
+#   đúng, giữ thứ tự viết). Mọi hàm kiểm cũ (hop_linh_hoat, kieu_thang_s10, phan_tu_co_gian...) chạy được trong  with k.be_rong(768): ...
+#   be_rong(None): mọi quy tắc của tệp, kể cả trong khối @media (dùng cho cú pháp, giá trị, phạm vi, bộ chọn).
+# - Phạm vi tới Session 11: phạm vi Session 09 cộng khối @media (screen, and, min-width, max-width theo px) và thuộc tính max-width
+#   (bài đọc Lesson 01 dùng max-width: 100% cho ảnh). Chưa học: min-width làm thuộc tính, điều kiện khác (orientation...), dấu phẩy
+#   nối nhiều truy vấn, cú pháp so sánh (width >= ...), only, not, print, khối @media lồng trong khối khác, hàm calc(), clamp().
+# - Quy ước của buổi: truy_van_hop_le_s11, diem_ngat_s11 (768 px, 1024 px), khong_tron_s11 (không trộn min-width và max-width),
+#   uu_tien_dien_thoai_s11 (chỉ min-width), thu_tu_truy_van_s11 (từ nhỏ đến lớn), khoi_sau_goc_s11 (khối đặt sau quy tắc gốc mà nó
+#   sửa), the_viewport_s11, anh_co_gian_s11 (max-width: 100%, height: auto), anh_giu_cho_s11 (thẻ img có width, height đúng tỷ lệ tệp).
+# ======================================================================
+import struct  # noqa: E402
+from contextlib import contextmanager  # noqa: E402
+
+DIEM_NGAT_S11 = {"min-width": (768, 1024), "max-width": (767, 1023)}
+DIEU_KIEN_DA_HOC_S11 = ("min-width", "max-width")
+DIEU_KIEN_CHUA_HOC_S11 = ("width", "height", "min-height", "max-height", "orientation", "aspect-ratio", "min-aspect-ratio",
+                          "max-aspect-ratio", "resolution", "min-resolution", "max-resolution", "hover", "any-hover", "pointer",
+                          "any-pointer", "prefers-color-scheme", "prefers-reduced-motion", "color", "monochrome", "display-mode",
+                          "device-width", "min-device-width", "max-device-width", "device-height")
+LOAI_PHUONG_TIEN_S11 = ("screen", "all", "print", "speech")
+THUOC_TINH_DA_HOC_S11 = set(THUOC_TINH_DA_HOC_S10) | {"max-width"}
+GOI_Y_CHUA_HOC_S11 = dict(GOI_Y_CHUA_HOC_S10)
+GOI_Y_CHUA_HOC_S11.pop("max-width", None)
+GOI_Y_CHUA_HOC_S11["min-width"] = ("min-width dùng làm điều kiện trong truy vấn phương tiện (@media (min-width: 768px)); "
+                                   "làm thuộc tính thì chưa học")
+GOI_Y_CHUA_HOC_S11["object-fit"] = "chưa học; ảnh giữ tỷ lệ bằng max-width: 100% và height: auto"
+NHOM_THUOC_TINH_S11 = {
+    "flex-direction": {"flex-flow"}, "flex-wrap": {"flex-flow"}, "flex-flow": {"flex-direction", "flex-wrap"},
+    "gap": {"row-gap", "column-gap"}, "row-gap": {"gap"}, "column-gap": {"gap"},
+    "flex": {"flex-grow", "flex-shrink", "flex-basis"}, "flex-grow": {"flex"}, "flex-shrink": {"flex"}, "flex-basis": {"flex"},
+}
+for _c in ("margin", "padding"):
+    for _p in ("top", "right", "bottom", "left"):
+        NHOM_THUOC_TINH_S11.setdefault(_c, set()).add(f"{_c}-{_p}")
+        NHOM_THUOC_TINH_S11[f"{_c}-{_p}"] = {_c}
+del _c, _p
+
+
+class TruyVanS11:
+    """Một khối @media của tệp CSS: điều kiện đã tách, các quy tắc trong thân (QuyTac, đúng số dòng), lỗi cú pháp trong thân."""
+
+    def __init__(self, qt, thu_tu):
+        self.qt = qt
+        self.dong = qt.dong
+        self.thu_tu = thu_tu            # vị trí của khối trong danh sách quy tắc gốc của tệp
+        self.ghi = re.sub(r"^@media\b", "", chuan(qt.bo_chon_tho), flags=re.I).strip()
+        self.quy_tac = []
+        self.loi_cu_phap = []
+        self.long_nhau = []             # dòng của khối @ nằm trong thân khối này
+        self.hop_le = True              # trình duyệt nhận điều kiện (sai thì cả khối bị bỏ ở mọi bề rộng)
+        self.loi = []                   # vì sao điều kiện không hợp lệ
+        self.chua_hoc = []              # phần đúng cú pháp nhưng chưa học
+        self.khong_ro = False           # có điều kiện công cụ không tính được (orientation...)
+        self.loai = None
+        self.min = None                 # min-width theo px
+        self.max = None                 # max-width theo px
+        self.dieu_kien = []             # [(tên, giá trị như đã viết, px)]
+        self._doc_dieu_kien()
+
+    def _doc_dieu_kien(self):
+        g = self.ghi.lower()
+        if not g:
+            self.chua_hoc.append("khối @media chưa có điều kiện (áp cho mọi màn hình, không cần khối)")
+            return
+        if "," in g:
+            self.chua_hoc.append("nhiều truy vấn nối bằng dấu phẩy chưa học (mỗi khối một điều kiện)")
+            self.khong_ro = True
+            g = g.split(",")[0].strip()
+        manh = re.findall(r"\([^()]*\)|[^\s()]+|[()]", g)
+        i = 0
+        if i < len(manh) and manh[i] in ("only", "not"):
+            self.chua_hoc.append(f"từ khóa {manh[i]} chưa học")
+            if manh[i] == "not":
+                self.khong_ro = True
+            i += 1
+        if i < len(manh) and not manh[i].startswith("("):
+            self.loai = manh[i]
+            if self.loai not in LOAI_PHUONG_TIEN_S11:
+                self.hop_le = False
+                self.loi.append(f"\"{self.loai}\" không phải loại phương tiện (viết screen, hoặc bỏ hẳn)")
+            elif self.loai != "screen":
+                self.chua_hoc.append(f"loại phương tiện {self.loai} chưa học (buổi này dùng screen hoặc bỏ loại phương tiện)")
+            i += 1
+            if i < len(manh):
+                if manh[i] != "and":
+                    self.hop_le = False
+                    self.loi.append(f"sau loại phương tiện {self.loai} cần từ nối and, đang là \"{manh[i]}\"")
+                    return
+                i += 1
+                if i >= len(manh):
+                    self.hop_le = False
+                    self.loi.append("điều kiện kết thúc bằng từ nối and, thiếu điều kiện phía sau")
+                    return
+        can_dieu_kien = True
+        while i < len(manh):
+            m = manh[i]
+            if can_dieu_kien:
+                if not (m.startswith("(") and m.endswith(")") and len(m) > 1):
+                    self.hop_le = False
+                    self.loi.append(f"\"{m}\" không phải điều kiện; điều kiện đặt trong ngoặc, ví dụ (min-width: 768px)")
+                    return
+                self._doc_mot(m)
+                can_dieu_kien = False
+            else:
+                if m == "or":
+                    self.chua_hoc.append("từ nối or chưa học (buổi này dùng and)")
+                    self.khong_ro = True
+                elif m != "and":
+                    self.hop_le = False
+                    self.loi.append(f"hai điều kiện nối bằng and, đang là \"{m}\"")
+                    return
+                can_dieu_kien = True
+            i += 1
+        if can_dieu_kien and i > 0 and manh and manh[-1] in ("and", "or"):
+            self.hop_le = False
+            self.loi.append("điều kiện kết thúc bằng từ nối and, thiếu điều kiện phía sau")
+
+    def _doc_mot(self, nhom):
+        than = nhom[1:-1].strip()
+        m = re.fullmatch(r"([a-z-]+)\s*:\s*(.+)", than)
+        if not m:
+            if re.search(r"[<>=]", than):
+                self.chua_hoc.append(f"cú pháp so sánh {nhom} là phần tự học thêm (buổi này viết (min-width: 768px))")
+                self.khong_ro = True
+            elif than in ("hover", "color", "monochrome"):
+                self.chua_hoc.append(f"điều kiện {than} chưa học")
+                self.khong_ro = True
+            else:
+                self.hop_le = False
+                self.loi.append(f"điều kiện {nhom} viết sai: cần dạng (tên: giá trị), ví dụ (min-width: 768px)")
+            return
+        ten, gt = m.group(1), m.group(2).strip()
+        if ten in DIEU_KIEN_CHUA_HOC_S11:
+            self.chua_hoc.append(f"điều kiện {ten} chưa học (buổi này dùng min-width, max-width)")
+            self.khong_ro = True
+            return
+        if ten not in DIEU_KIEN_DA_HOC_S11:
+            self.hop_le = False
+            self.loi.append(f"không có điều kiện \"{ten}\" (gõ sai tên?)")
+            return
+        d = re.fullmatch(r"(-?[0-9]*\.?[0-9]+)([a-z%]*)", gt)
+        if not d:
+            self.hop_le = False
+            self.loi.append(f"\"{gt}\" không phải số đo hợp lệ")
+            return
+        so, dv = float(d.group(1)), d.group(2)
+        if not dv and so != 0:
+            self.hop_le = False
+            self.loi.append(f"({ten}: {gt}) thiếu đơn vị px: điều kiện không hợp lệ nên trình duyệt bỏ qua cả khối ở mọi bề rộng "
+                            f"(viết {gt}px)")
+            return
+        if dv and (dv not in DON_VI_CSS_S10 or dv in ("%", "fr")):
+            self.hop_le = False
+            self.loi.append(f"\"{gt}\": đơn vị {dv} không dùng được trong điều kiện bề rộng")
+            return
+        px = so if dv in ("px", "") else (so * 16 if dv in ("em", "rem") else None)
+        if dv not in ("px", ""):
+            self.chua_hoc.append(f"điểm ngắt viết bằng {dv} là phần tự học thêm; buổi này viết bằng px")
+        if px is None:
+            self.khong_ro = True
+            return
+        self.dieu_kien.append((ten, gt, px))
+        if ten == "min-width":
+            self.min = px if self.min is None else max(self.min, px)
+        else:
+            self.max = px if self.max is None else min(self.max, px)
+
+    def ap_dung(self, w):
+        """Khối có chạy ở bề rộng khung nhìn w px không (màn hình)."""
+        if not self.hop_le or self.khong_ro or self.loai in ("print", "speech"):
+            return False
+        return (self.min is None or w >= self.min) and (self.max is None or w <= self.max)
+
+    def mo_ta(self, dong=False):
+        return f"@media {self.ghi}" + (f" (dòng {self.dong})" if dong else "")
+
+
+def _truy_van_s11(css):
+    """Danh sách TruyVanS11 của tệp (tính một lần, theo danh sách quy tắc gốc của tệp)."""
+    if getattr(css, "_tv_s11", None) is not None:
+        return css._tv_s11
+    goc = getattr(css, "_goc_s11", None) or css.quy_tac
+    s = css.da_bo_chu_thich
+    vt_dong = [0] + [i + 1 for i, ch in enumerate(s) if ch == "\n"]
+    ra = []
+    for thu_tu, q in enumerate(goc):
+        if q.lenh_at != "media":
+            continue
+        tv = TruyVanS11(q, thu_tu)
+        bat_dau = vt_dong[q.dong - 1] if q.dong - 1 < len(vt_dong) else len(s)
+        a = s.find("@", bat_dau)
+        mo = s.find("{", a) if a >= 0 else -1
+        cham_phay = s.find(";", a) if a >= 0 else -1
+        if mo >= 0 and (cham_phay < 0 or mo < cham_phay):
+            dong_k, _ = TepCss._tim_dong_khoi(s, mo)
+            than = "".join(c if (mo < j < dong_k or c == "\n") else " " for j, c in enumerate(s))
+            con = TepCss.__new__(TepCss)
+            con.duong_dan, con.nguon, con.loi_ma_hoa, con.loi, con.quy_tac = css.duong_dan, than, None, [], []
+            con._doc()
+            tv.quy_tac = [x for x in con.quy_tac if not x.lenh_at]
+            tv.long_nhau = [x.dong for x in con.quy_tac if x.lenh_at]
+            tv.loi_cu_phap = con.loi
+        ra.append(tv)
+    css._tv_s11 = ra
+    return ra
+
+
+def _quy_tac_xem_s11(css, w=None):
+    """Quy tắc của tệp nhìn ở bề rộng w px (w None: mọi quy tắc, kể cả trong khối @media), giữ thứ tự viết."""
+    goc = getattr(css, "_goc_s11", None) or css.quy_tac
+    theo_vi_tri = {tv.thu_tu: tv for tv in _truy_van_s11(css)}
+    ra = []
+    for i, q in enumerate(goc):
+        if q.lenh_at == "media":
+            tv = theo_vi_tri.get(i)
+            if tv is not None and (w is None or tv.ap_dung(w)):
+                ra.extend(tv.quy_tac)
+        else:
+            ra.append(q)
+    return ra
+
+
+@contextmanager
+def be_rong(self, w=None):
+    """Trong khối with, self.css.quy_tac là các quy tắc trình duyệt dùng ở bề rộng khung nhìn w px (None: mọi quy tắc)."""
+    if self.css is None or getattr(self.css, "_goc_s11", None) is not None:
+        yield self
+        return
+    _truy_van_s11(self.css)
+    self.css._goc_s11 = self.css.quy_tac
+    self.css.quy_tac = _quy_tac_xem_s11(self.css, w)
+    try:
+        yield self
+    finally:
+        self.css.quy_tac = self.css._goc_s11
+        self.css._goc_s11 = None
+
+
+def cac_truy_van_s11(self):
+    """Các khối @media của tệp CSS (TruyVanS11), theo thứ tự viết."""
+    return _truy_van_s11(self.css) if self.css is not None else []
+
+
+def kiem_gia_tri_s11(thuoc_tinh, gia_tri):
+    """Như kiem_gia_tri_s10, thêm max-width, min-width (một độ dài không âm hoặc phần trăm; max-width nhận none)."""
+    if thuoc_tinh in ("max-width", "min-width"):
+        g = gia_tri.strip().lower()
+        if not g or g in TU_KHOA_CHUNG or (g == "none" and thuoc_tinh == "max-width"):
+            return None
+        if len(g.split()) != 1:
+            return f"{thuoc_tinh} nhận một giá trị; trình duyệt bỏ qua cả khai báo"
+        return _mot_do_dai_s10(thuoc_tinh, g, am=False, tu_khoa=("auto",) if thuoc_tinh == "min-width" else ())
+    return kiem_gia_tri_s10(thuoc_tinh, gia_tri)
+
+
+def gia_tri_hop_le_s11(self):
+    """Như gia_tri_hop_le_s10(), thêm max-width; gọi trong be_rong(None) để kiểm cả quy tắc trong khối @media."""
+    ten_muc = "Giá trị hợp lệ: mã màu có # và đủ chữ số, số đo có đơn vị, từ khóa viết đúng"
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    loi = []
+    for q, k in self.css.tat_ca_khai_bao():
+        van_de = kiem_gia_tri(k.thuoc_tinh, k.gia_tri) or kiem_gia_tri_s11(k.thuoc_tinh, k.gia_tri)
+        if van_de:
+            loi.append(f"Dòng {k.dong} ({k.thuoc_tinh}): {van_de}.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def pham_vi_s11(self):
+    """Chỉ dùng thuộc tính, đơn vị, bộ chọn, khối @media đã học tới Session 11."""
+    ten_muc = "Chỉ dùng thuộc tính, đơn vị, bộ chọn, truy vấn phương tiện đã học (tới Session 11); không float, Grid"
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    loi = []
+    for q in (getattr(self.css, "_goc_s11", None) or self.css.quy_tac):
+        if q.lenh_at and q.lenh_at not in ("import", "charset", "media"):
+            loi.append(f"Dòng {q.dong}: lệnh @{q.lenh_at} chưa học.")
+    for tv in _truy_van_s11(self.css):
+        for c in tv.chua_hoc:
+            loi.append(f"Dòng {tv.dong}: {tv.mo_ta()}: {c}.")
+        for d in tv.long_nhau:
+            loi.append(f"Dòng {d}: khối @ đặt trong thân khối {tv.mo_ta(True)}; mỗi khối @media đứng riêng, không lồng trong khối khác.")
+    with self.be_rong(None):
+        for q in self.css.cac_quy_tac_kieu():
+            for b in q.cac_bo_chon:
+                if not b:
+                    loi.append(f"Dòng {q.dong}: nhóm bộ chọn có một bộ chọn rỗng (thừa dấu phẩy).")
+                elif tach_bo_chon(b) is None:
+                    loi.append(f"Dòng {q.dong}: bộ chọn \"{b}\" dùng cú pháp chưa học (lớp giả :, bộ chọn thuộc tính [ ], + hoặc ~).")
+            for k in q.khai_bao:
+                tt = k.thuoc_tinh
+                if re.search(r"\b(calc|clamp|min|max|var|env)\(", k.gia_tri.lower()):
+                    loi.append(f"Dòng {k.dong}: hàm trong giá trị \"{k.gia_tri}\" chưa học.")
+                    continue
+                if tt == "max-width":
+                    d = _do_dai_s10(k.gia_tri.strip().lower())
+                    if d and d[1] not in DON_VI_S10:
+                        loi.append(f"Dòng {k.dong}: max-width: {k.gia_tri}: đơn vị {d[1]} chưa học (đã học: {', '.join(DON_VI_S10)}).")
+                elif tt in THUOC_TINH_DA_HOC_S10:
+                    van_de = pham_vi_gia_tri_s10(tt, k.gia_tri)
+                    if van_de:
+                        loi.append(f"Dòng {k.dong}: {van_de}")
+                elif tt in GOI_Y_CHUA_HOC_S11:
+                    loi.append(f"Dòng {k.dong}: thuộc tính {tt}: {GOI_Y_CHUA_HOC_S11[tt]}.")
+                elif tt in THUOC_TINH_CHUA_HOC_S05:
+                    loi.append(f"Dòng {k.dong}: thuộc tính {tt} chưa học.")
+                else:
+                    loi.append(f"Dòng {k.dong}: không có thuộc tính \"{tt}\" trong danh sách đã học (gõ sai tên?).")
+                if tt in ("font-size", "line-height"):
+                    m = re.fullmatch(r"[0-9]*\.?[0-9]+([a-z%]+)", k.gia_tri.lower())
+                    if m and m.group(1) not in DON_VI_S10:
+                        loi.append(f"Dòng {k.dong}: đơn vị {m.group(1)} chưa học (đã học: {', '.join(DON_VI_S10)}).")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def truy_van_hop_le_s11(self):
+    """Điều kiện của mọi khối @media hợp lệ (trình duyệt không bỏ khối) và thân khối có quy tắc."""
+    ten_muc = "Khối @media viết đúng: điều kiện trong ngoặc, số có đơn vị px, nối bằng and"
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    loi = []
+    for tv in _truy_van_s11(self.css):
+        for x in tv.loi:
+            loi.append(f"Dòng {tv.dong}: {tv.mo_ta()}: {x}.")
+        if not tv.quy_tac and not tv.loi_cu_phap:
+            loi.append(f"Dòng {tv.dong}: {tv.mo_ta()} chưa có quy tắc nào trong thân khối.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def kiem_tep_css_s11(self, cac_trang=()):
+    """Mục chung của tệp CSS tới Session 11: cú pháp, giá trị, phạm vi, !important, id, bộ chọn, @import, quy ước (tính cả quy tắc
+    trong khối @media); cộng điều kiện của khối @media hợp lệ và không trộn min-width với max-width."""
+    loi_goc = None
+    if self.css is not None:
+        tv = _truy_van_s11(self.css)
+        loi_goc = self.css.loi
+        self.css.loi = loi_goc + [x for t in tv for x in t.loi_cu_phap]
+    try:
+        with self.be_rong(None):
+            self.cu_phap_css()
+            self.gia_tri_hop_le_s11()
+        self.pham_vi_s11()
+        with self.be_rong(None):
+            self.khong_important()
+            self.khong_bo_chon_id()
+            self.bo_chon_khop_html(cac_trang)
+            self.import_dau_tep()
+            self.quy_uoc_css()
+    finally:
+        if self.css is not None:
+            self.css.loi = loi_goc
+    self.truy_van_hop_le_s11()
+    self.khong_tron_s11()
+
+
+def khong_tron_s11(self):
+    """Không trộn min-width và max-width trong một tệp (khung chương trình Lesson 03 cấm)."""
+    ten_muc = "Không trộn min-width và max-width trong một tệp (một hướng viết)"
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    tv = [t for t in _truy_van_s11(self.css) if t.hop_le]
+    co_min = [t for t in tv if t.min is not None]
+    co_max = [t for t in tv if t.max is not None]
+    if co_min and co_max:
+        return self._ghi(False, ten_muc, [
+            "Tệp vừa có min-width (" + ", ".join(f"dòng {t.dong}" for t in co_min) + ") vừa có max-width ("
+            + ", ".join(f"dòng {t.dong}" for t in co_max) + "): hai hướng viết dễ để hở hoặc chồng một khoảng bề rộng. "
+            "Viết ưu tiên điện thoại trước: quy tắc gốc cho điện thoại, chỉ dùng min-width."])
+    return self._ghi(True, ten_muc)
+
+
+def uu_tien_dien_thoai_s11(self, ten_muc="Viết ưu tiên điện thoại trước (mobile-first): có khối @media, mọi khối chỉ dùng min-width",
+                           it_nhat=1):
+    """Mobile-first: có ít nhất `it_nhat` khối @media, mọi khối chỉ dùng min-width (không max-width)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    tv = _truy_van_s11(self.css)
+    loi = []
+    if len(tv) < it_nhat:
+        loi.append(f"Tệp có {len(tv)} khối @media, cần ít nhất {it_nhat}.")
+    for t in tv:
+        if t.max is not None:
+            loi.append(f"Dòng {t.dong}: {t.mo_ta()} dùng max-width (bề rộng đến): cách viết ưu tiên máy tính trước. Đưa bản điện thoại "
+                       "lên quy tắc gốc (ngoài mọi khối), mở rộng cho màn hình lớn bằng min-width.")
+        elif t.hop_le and t.min is None:
+            loi.append(f"Dòng {t.dong}: {t.mo_ta()} không có điều kiện min-width.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def diem_ngat_s11(self, ten_muc="Điểm ngắt theo quy ước của môn: 768 px và 1024 px"):
+    """Điều kiện chỉ dùng 768px, 1024px (min-width) hoặc 767px, 1023px (max-width)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    loi = []
+    for t in _truy_van_s11(self.css):
+        for ten, gt, px in t.dieu_kien:
+            if px not in DIEM_NGAT_S11[ten]:
+                hop = " hoặc ".join(f"{x:g}px" for x in DIEM_NGAT_S11[ten])
+                loi.append(f"Dòng {t.dong}: ({ten}: {gt}) không phải điểm ngắt của môn ({ten} dùng {hop}). Điểm ngắt đặt theo chỗ "
+                           "nội dung cần bố cục khác, không theo bề rộng của một dòng máy cụ thể.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def thu_tu_truy_van_s11(self, ten_muc="Khối min-width xếp từ nhỏ đến lớn (khối max-width từ lớn đến nhỏ)"):
+    """Khối viết sau thắng khi nhiều khối cùng đúng: min-width phải tăng dần theo thứ tự viết, max-width giảm dần."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    loi = []
+    tv = [t for t in _truy_van_s11(self.css) if t.hop_le]
+    for a in range(len(tv)):
+        for b in range(a + 1, len(tv)):
+            x, y = tv[a], tv[b]
+            if x.min is not None and y.min is not None and x.max is None and y.max is None and x.min > y.min:
+                loi.append(f"Khối (min-width: {x.min:g}px) ở dòng {x.dong} đứng trước khối (min-width: {y.min:g}px) ở dòng {y.dong}: từ "
+                           f"{x.min:g} px cả hai khối cùng đúng, khối viết sau thắng nên quy tắc của khối {y.min:g}px đè lên. "
+                           "Viết khối nhỏ trước, lớn sau.")
+            if x.max is not None and y.max is not None and x.min is None and y.min is None and x.max < y.max:
+                loi.append(f"Khối (max-width: {x.max:g}px) ở dòng {x.dong} đứng trước khối (max-width: {y.max:g}px) ở dòng {y.dong}: "
+                           f"đến {x.max:g} px cả hai cùng đúng, khối viết sau thắng. Viết khối lớn trước, nhỏ sau.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def khoi_sau_goc_s11(self, ten_muc="Khối @media đặt sau quy tắc gốc mà nó sửa (không bị quy tắc gốc viết sau đè)"):
+    """Không có quy tắc gốc (ngoài truy vấn) nào viết SAU một khối @media mà cùng bộ chọn, đặt lại cùng thuộc tính (hoặc cách viết gọn
+    của nó): khối @media không tăng độ ưu tiên, nên quy tắc viết sau thắng và khối mất tác dụng."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    goc = getattr(self.css, "_goc_s11", None) or self.css.quy_tac
+    loi, da = [], set()
+    for tv in _truy_van_s11(self.css):
+        for q in tv.quy_tac:
+            for b in q.cac_bo_chon:
+                for k in q.khai_bao:
+                    can = {k.thuoc_tinh} | NHOM_THUOC_TINH_S11.get(k.thuoc_tinh, set())
+                    for sau in goc[tv.thu_tu + 1:]:
+                        if sau.lenh_at or b not in sau.cac_bo_chon:
+                            continue
+                        trung = [x for x in sau.khai_bao if x.thuoc_tinh in can]
+                        if trung:
+                            m = (f"Dòng {trung[0].dong}: quy tắc gốc \"{b}\" viết sau khối {tv.mo_ta(True)} và đặt lại {trung[0].thuoc_tinh}: "
+                                 f"khối @media không tăng độ ưu tiên, quy tắc viết sau thắng nên {k.thuoc_tinh} ở dòng {k.dong} không có "
+                                 "tác dụng. Đặt khối @media ở cuối tệp.")
+                            if m not in da:
+                                da.add(m)
+                                loi.append(m)
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def the_viewport_s11(self, trang=None):
+    """Đúng một thẻ viewport trong head, nội dung width=device-width, initial-scale=1.0 (không thêm khóa khác)."""
+    t = self._trang(trang)
+    ten_muc = f"{self._ten_trang(trang)}: đúng một thẻ viewport, nội dung width=device-width, initial-scale=1.0"
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    dau = t.tim("head")
+    vp = [m for m in (dau[0].tim("meta") if dau else []) if m.tt.get("name", "").strip().lower() == "viewport"]
+    loi = []
+    if not vp:
+        loi.append("Chưa có thẻ <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> trong head: trên điện thoại "
+                   "trang dựng ở bề rộng mặc định (980 px trên điện thoại giả lập) rồi thu nhỏ, chữ rất nhỏ, khối @media cho điện thoại "
+                   "không chạy.")
+    elif len(vp) > 1:
+        loi.append(f"Có {len(vp)} thẻ viewport (dòng " + ", ".join(str(m.dong) for m in vp) + "); mỗi trang đúng một thẻ.")
+    else:
+        phan = {}
+        for manh in re.split(r"[,;]", vp[0].tt.get("content", "")):
+            if manh.strip():
+                k, _, v = manh.partition("=")
+                phan[k.strip().lower()] = v.strip().lower()
+        if phan.get("width") != "device-width":
+            loi.append(f"Dòng {vp[0].dong}: width={phan.get('width', '(chưa có)')}; cần width=device-width (bề rộng bố cục bằng bề rộng "
+                       "màn hình). Số cố định khóa bố cục ở số đó rồi thu nhỏ trang.")
+        if phan.get("initial-scale") not in ("1", "1.0"):
+            loi.append(f"Dòng {vp[0].dong}: initial-scale={phan.get('initial-scale', '(chưa có)')}; cần initial-scale=1.0.")
+        la = [k for k in phan if k not in ("width", "initial-scale")]
+        if la:
+            loi.append(f"Dòng {vp[0].dong}: thẻ viewport có thêm {', '.join(la)}; môn dùng đúng dòng width=device-width, initial-scale=1.0.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def _kich_thuoc_anh_s11(tep):
+    """(rộng, cao) của tệp PNG hoặc GIF đọc từ phần đầu tệp; None nếu không đọc được."""
+    try:
+        dau = Path(tep).read_bytes()[:32]
+    except OSError:
+        return None
+    if dau[:8] == b"\x89PNG\r\n\x1a\n" and dau[12:16] == b"IHDR":
+        return struct.unpack(">II", dau[16:24])
+    if dau[:6] in (b"GIF87a", b"GIF89a"):
+        return struct.unpack("<HH", dau[6:10])
+    return None
+
+
+def anh_giu_cho_s11(self, ten_muc="Thẻ img nào cũng có width, height (số nguyên) đúng tỷ lệ tệp ảnh: chỗ của ảnh được giữ sẵn",
+                    trang=None):
+    """Mỗi thẻ img có width, height là số nguyên dương, cùng tỷ lệ với tệp ảnh PNG/GIF (đọc phần đầu tệp)."""
+    t = self._trang(trang)
+    if t is None:
+        return self._ghi(False, ten_muc, [f"Chưa thấy tệp {trang}."])
+    ds = t.tim("img")
+    if not ds:
+        return self._ghi(False, ten_muc, ["Trang chưa có thẻ img nào."])
+    goc_tep = (self.tep.parent / trang).parent if trang else self.tep.parent
+    loi = []
+    for n in ds:
+        w, h = n.tt.get("width", "").strip(), n.tt.get("height", "").strip()
+        if not (w.isdigit() and h.isdigit() and int(w) > 0 and int(h) > 0):
+            loi.append(f"{n.ten_goi()} (src=\"{n.tt.get('src', '')}\"): cần width và height là số nguyên không kèm đơn vị (đang có "
+                       f"width=\"{w}\", height=\"{h}\"); thiếu thì trình duyệt chưa biết tỷ lệ ảnh, nội dung bên dưới nhảy xuống khi ảnh "
+                       "tải xong.")
+            continue
+        kt = _kich_thuoc_anh_s11(goc_tep / n.tt.get("src", "").strip()) if n.tt.get("src") else None
+        if kt and abs(int(w) * kt[1] - int(h) * kt[0]) > max(kt) * 0.01:
+            loi.append(f"{n.ten_goi()}: width=\"{w}\" height=\"{h}\" khác tỷ lệ tệp ảnh {kt[0]} x {kt[1]}.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def anh_co_gian_s11(self, ten_muc="Ảnh co theo hộp chứa, giữ tỷ lệ (max-width: 100%, height: auto) ở 390, 768, 1024, 1280 px",
+                    chon="img", cac_be_rong=(390, 768, 1024, 1280), trang=None):
+    """Mọi phần tử khớp `chon`, ở từng bề rộng: max-width thắng là 100%, height thắng là auto, width không đặt bằng độ dài cố định
+    (px, rem: không co theo hộp) hay phần trăm (ảnh nhỏ hơn hộp bị phóng to)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t = self._trang(trang)
+    phan = tach_bo_chon(chuan_bo_chon(chon))
+    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)] if t is not None else []
+    if not ds:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {chon}."])
+    loi, da = [], set()
+    for w in cac_be_rong:
+        with self.be_rong(w):
+            for n in ds:
+                ten = f"{n.ten_goi()} (src=\"{n.tt.get('src', '')}\")"
+                mw, nmw, _ = self.gia_tri_thang_s10(n, "max-width")
+                h, nh, _ = self.gia_tri_thang_s10(n, "height")
+                rw, nrw, _ = self.gia_tri_thang_s10(n, "width")
+                cau = []
+                if (mw or "").strip().lower() != "100%":
+                    cau.append(f"max-width thắng là {mw if mw is not None else 'chưa đặt'} ({nmw}); cần 100% để ảnh không rộng hơn hộp chứa")
+                if h is None:
+                    if n.tt.get("height"):
+                        cau.append(f"height chưa đặt trong CSS nên ảnh giữ height=\"{n.tt.get('height')}\" của thẻ img trong khi bề rộng co "
+                                   "lại: ảnh bị méo; cần height: auto")
+                elif h.strip().lower() != "auto":
+                    cau.append(f"height thắng là {h} ({nh}): chiều cao cố định bỏ tỷ lệ của ảnh; cần height: auto")
+                if rw is not None and rw.strip().lower() != "auto":
+                    if rw.strip().endswith("%"):
+                        cau.append(f"width thắng là {rw} ({nrw}): ảnh nhỏ hơn hộp bị phóng to cho đủ {rw}, mờ và vỡ; dùng max-width: 100% "
+                                   "để ảnh không vượt hộp")
+                    else:
+                        cau.append(f"width thắng là {rw} ({nrw}): bề rộng cố định không co theo hộp")
+                for c in cau:
+                    m = f"{ten}: {c}."
+                    if m not in da:
+                        da.add(m)
+                        loi.append(m + (f" (đo ở {w} px)" if len(cac_be_rong) > 1 else ""))
+    return self._ghi(not loi, ten_muc, loi)
+
+
+for _ham in (be_rong, cac_truy_van_s11, gia_tri_hop_le_s11, pham_vi_s11, truy_van_hop_le_s11, kiem_tep_css_s11, khong_tron_s11,
+             uu_tien_dien_thoai_s11, diem_ngat_s11, thu_tu_truy_van_s11, khoi_sau_goc_s11, the_viewport_s11, anh_giu_cho_s11,
+             anh_co_gian_s11):
+    setattr(BaiKiemCss, _ham.__name__, _ham)
+del _ham
+
+
+def co_khoi_s11(self, ten_muc, cac_min=(768,), chi_nhung_khoi_nay=True):
+    """Tệp có khối @media hợp lệ với điều kiện (min-width: X px) cho từng X trong `cac_min` (chỉ min-width); chi_nhung_khoi_nay=True:
+    không có khối nào khác (điều kiện khác, khối sai cú pháp)."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    tv = _truy_van_s11(self.css)
+    loi = []
+    for x in cac_min:
+        if not [t for t in tv if t.hop_le and t.min == x and t.max is None]:
+            sai = [t for t in tv if any(px == x for _, _, px in t.dieu_kien) or re.search(rf"\b{x}\b", t.ghi)]
+            them = f" (có {sai[0].mo_ta(True)} nhưng điều kiện chưa đúng)" if sai else ""
+            loi.append(f"Chưa có khối @media (min-width: {x}px) hợp lệ{them}.")
+    if chi_nhung_khoi_nay:
+        for t in tv:
+            if not (t.hop_le and t.max is None and t.min in cac_min):
+                loi.append(f"Dòng {t.dong}: khối @media {t.ghi} ngoài các khối đề yêu cầu ({', '.join(f'min-width: {x}px' for x in cac_min)}).")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def _so_phan_tram_s11(g):
+    m = re.fullmatch(r"(-?[0-9]*\.?[0-9]+)%", (g or "").strip())
+    return float(m.group(1)) if m else None
+
+
+def co_so_s11(self, chon, ten_muc, co_so, so=1, trang=None):
+    """Kích thước cơ sở thắng (flex-basis, tính cả flex viết gọn) của mọi phần tử khớp `chon` bằng `co_so` (phần trăm so số, px và rem
+    quy về px). Dùng trong with k.be_rong(W): để kiểm ở từng bề rộng."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t = self._trang(trang)
+    phan = tach_bo_chon(chuan_bo_chon(chon))
+    ds = [n for n in t.tim() if phan and khop_phan_tu(n, phan)] if t is not None else []
+    loi = []
+    if len(ds) < so:
+        loi.append(f"Trang mới có {len(ds)} phần tử khớp {chon}, cần {so}.")
+    da = set()
+    for n in ds:
+        b, nb = self.gia_tri_flex_s10(n)["basis"]
+        a, c = _so_phan_tram_s11(b), _so_phan_tram_s11(co_so)
+        dung = (a is not None and c is not None and abs(a - c) < 0.01) or (
+            px_s10(b) is not None and px_s10(co_so) is not None and abs(px_s10(b) - px_s10(co_so)) < 0.01)
+        if not dung:
+            m = f"{chon}: kích thước cơ sở thắng là {b} ({nb}); đề cần {co_so}."
+            if m not in da:
+                da.add(m)
+                loi.append(m)
+    return self._ghi(not loi, ten_muc, loi)
+
+
+def uoc_so_moi_dong_s11(self, cha, con, ten_muc, mong, trang=None):
+    """Ước số phần tử mỗi dòng của hộp `cha` (xuống dòng, gap) ở từng bề rộng theo mã đã viết: `mong` = {bề rộng khung nhìn: (bề rộng vùng
+    nội dung của hộp theo px, số phần tử mỗi dòng cần có)}. Số mỗi dòng = số n lớn nhất mà n x kích thước cơ sở + (n - 1) x khoảng cách
+    giữa hai phần tử cùng dòng vừa bề rộng hộp (kích thước cơ sở phần trăm tính theo bề rộng hộp). Chỉ ước được khi kích thước cơ sở
+    là phần trăm, px hoặc rem và hộp đã xuống dòng (flex-wrap: wrap); số thật đo bằng trình duyệt."""
+    if self.css is None:
+        return self._chua_co_css(ten_muc)
+    t = self._trang(trang)
+    pc = tach_bo_chon(chuan_bo_chon(cha))
+    hop = [n for n in t.tim() if pc and khop_phan_tu(n, pc)] if t is not None else []
+    if not hop:
+        return self._ghi(False, ten_muc, [f"Trang chưa có phần tử khớp {cha}."])
+    pcon = tach_bo_chon(chuan_bo_chon(con))
+    loi = []
+    for w, (rong, can) in mong.items():
+        with self.be_rong(w):
+            cac_con = [c for c in hop[0].phan_tu_con() if pcon and khop_phan_tu(c, pcon)]
+            if not cac_con:
+                loi.append(f"{cha} chưa có con khớp {con}.")
+                break
+            dong = self.huong_dong_s09(hop[0])["wrap"][0]
+            if dong != "wrap":
+                loi.append(f"Ở {w} px {cha} không xuống dòng (flex-wrap thắng là {dong}): mọi phần tử chen trên một dòng.")
+                continue
+            g = self.gia_tri_gap_s10(hop[0])["column"][0]
+            gap = 0.0 if g == "normal" else (px_s10(g) if px_s10(g) is not None else (_so_phan_tram_s11(g) or 0) * rong / 100)
+            b = self.gia_tri_flex_s10(cac_con[0])["basis"][0]
+            pt = _so_phan_tram_s11(b)
+            co_so = pt * rong / 100 if pt is not None else px_s10(b)
+            if co_so is None:
+                loi.append(f"Ở {w} px kích thước cơ sở của {con} là {b}: không ước được số phần tử mỗi dòng (cơ sở theo nội dung chữ).")
+                continue
+            n = 1
+            while (n + 1) * co_so + n * gap <= rong + 0.01 and n < len(cac_con):
+                n += 1
+            if co_so > rong + 0.01:
+                n = 1
+            if n != can:
+                loi.append(f"Ở {w} px (hộp rộng khoảng {rong:g} px): kích thước cơ sở {b}, khoảng cách {g if g != 'normal' else '0'} cho "
+                           f"{n} phần tử mỗi dòng; đề cần {can}.")
+    return self._ghi(not loi, ten_muc, loi)
+
+
+for _ham in (co_khoi_s11, co_so_s11, uoc_so_moi_dong_s11):
+    setattr(BaiKiemCss, _ham.__name__, _ham)
+del _ham
