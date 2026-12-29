@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Phím Chuột - Phụ kiện máy tính cho sinh viên</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">Góc Phím Chuột</a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#san-pham">Sản phẩm</a></li>
+          <li><a href="#khuyen-mai">Khuyến mãi</a></li>
+          <li><a href="#bao-hanh">Bảo hành</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="https://example.com/gio-hang">Giỏ hàng (0)</a>
+    </header>
+    <main>
+      <h1>Phụ kiện máy tính cho sinh viên, giao tận phòng</h1>
+      <p class="intro">Đặt trước 17 giờ, nhận trong ngày ở ký túc xá khu A và khu B. Đổi trong 7 ngày nếu lỗi do nhà sản xuất.</p>
+      <div class="page-layout">
+        <aside class="filter-panel">
+          <form class="filter-form" action="/loc-san-pham" method="get">
+            <h2>Lọc sản phẩm</h2>
+            <p class="filter-title">Loại hàng</p>
+            <div class="filter-option">
+              <input type="checkbox" id="loai-chuot" name="loai" value="chuot">
+              <label for="loai-chuot">Chuột</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="loai-ban-phim" name="loai" value="ban-phim">
+              <label for="loai-ban-phim">Bàn phím</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="loai-tai-nghe" name="loai" value="tai-nghe">
+              <label for="loai-tai-nghe">Tai nghe</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="loai-laptop" name="loai" value="laptop">
+              <label for="loai-laptop">Phụ kiện laptop</label>
+            </div>
+            <p class="filter-title">Mức giá</p>
+            <div class="filter-option">
+              <input type="radio" id="gia-duoi-200" name="gia" value="duoi-200">
+              <label for="gia-duoi-200">Dưới 200.000 đồng</label>
+            </div>
+            <div class="filter-option">
+              <input type="radio" id="gia-200-500" name="gia" value="200-500">
+              <label for="gia-200-500">Từ 200.000 đến 500.000 đồng</label>
+            </div>
+            <div class="filter-option">
+              <input type="radio" id="gia-tren-500" name="gia" value="tren-500">
+              <label for="gia-tren-500">Trên 500.000 đồng</label>
+            </div>
+            <p class="filter-title"><label for="sap-xep">Sắp xếp</label></p>
+            <select id="sap-xep" name="sap_xep">
+              <option value="ban-chay">Bán chạy</option>
+              <option value="gia-tang">Giá thấp trước</option>
+              <option value="gia-giam">Giá cao trước</option>
+            </select>
+            <p class="filter-actions"><button type="submit">Lọc</button></p>
+          </form>
+        </aside>
+        <section class="products" id="san-pham">
+          <h2>Sản phẩm bán chạy</h2>
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="images/chuot-khong-day.png" alt="Chuột không dây màu xanh than, nút bấm êm, có bánh xe cuộn" width="480" height="360">
+              <h3 class="product-name">Chuột không dây Gõ Êm</h3>
+              <p class="product-desc">Bấm êm, hợp phòng tự học và thư viện.</p>
+              <p class="product-price">159.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp01">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/ban-phim-co.png" alt="Bàn phím cơ khung xám, phím màu kem, vài phím màu cam" width="480" height="360">
+              <h3 class="product-name">Bàn phím cơ 87 phím</h3>
+              <p class="product-desc">Bỏ cụm phím số cho gọn bàn học.</p>
+              <p class="product-price">690.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp02">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/tai-nghe-chup.png" alt="Tai nghe chụp tai màu tím than, có micrô gắn bên trái" width="480" height="360">
+              <h3 class="product-name">Tai nghe chụp tai có mic</h3>
+              <p class="product-desc">Dùng cho học trực tuyến và họp nhóm.</p>
+              <p class="product-price">349.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp03">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/gia-do-laptop.png" alt="Giá đỡ laptop bằng nhôm màu bạc, đặt nghiêng một máy tính xách tay" width="480" height="360">
+              <h3 class="product-name">Giá đỡ laptop nhôm</h3>
+              <p class="product-desc">Nâng màn hình lên ngang tầm mắt.</p>
+              <p class="product-price">259.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp04">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/de-tan-nhiet.png" alt="Đế tản nhiệt màu đen có hai quạt tròn màu xanh" width="480" height="360">
+              <h3 class="product-name">Đế tản nhiệt hai quạt</h3>
+              <p class="product-desc">Hai quạt chạy êm, cắm cổng USB.</p>
+              <p class="product-price">189.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp05">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/bo-chia-cong.png" alt="Bộ chia cổng màu xám có bốn cổng cắm và một dây USB-C" width="480" height="360">
+              <h3 class="product-name">Bộ chia cổng USB-C 5 trong 1</h3>
+              <p class="product-desc">Thêm cổng cho máy tính xách tay mỏng.</p>
+              <p class="product-price">299.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp06">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/lot-chuot-lon.png" alt="Tấm lót chuột dài màu xanh rêu, đặt một con chuột màu trắng" width="480" height="360">
+              <h3 class="product-name">Lót chuột cỡ lớn</h3>
+              <p class="product-desc">Đủ chỗ cho cả bàn phím và chuột.</p>
+              <p class="product-price">99.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp07">Thêm vào giỏ</a>
+            </article>
+            <article class="product-card">
+              <img src="images/tui-chong-soc.png" alt="Túi chống sốc màu cam đất có quai xách" width="480" height="360">
+              <h3 class="product-name">Túi chống sốc laptop 14 inch</h3>
+              <p class="product-desc">Lót mút dày, vừa máy tính 14 inch.</p>
+              <p class="product-price">149.000 đồng</p>
+              <a class="add-link" href="https://example.com/gio-hang?ma=gp08">Thêm vào giỏ</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-columns">
+        <section class="footer-col" id="khuyen-mai">
+          <h2>Khuyến mãi</h2>
+          <p>Giảm 10% cho đơn từ 500.000 đồng trong hai tuần thi cuối kỳ.</p>
+        </section>
+        <section class="footer-col" id="bao-hanh">
+          <h2>Bảo hành</h2>
+          <p>Đổi mới trong 7 ngày nếu lỗi; bảo hành 6 tháng cho chuột và bàn phím.</p>
+        </section>
+        <section class="footer-col" id="lien-he">
+          <h2>Liên hệ</h2>
+          <p>Quầy số 2, tầng trệt nhà ký túc xá khu B.</p>
+          <p>Điện thoại: 0934 567 890</p>
+        </section>
+      </div>
+      <p class="copyright">Giá đã gồm thuế. Ảnh sản phẩm chỉ để minh họa.</p>
+    </footer>
+  </body>
+</html>
